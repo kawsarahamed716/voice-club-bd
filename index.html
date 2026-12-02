@@ -6,141 +6,114 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#7928CA">
 <title>Zerin Chat 💜</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090d20;color:#fff;font-family:Arial,sans-serif}
+body{background:#09051b;color:white;font-family:Arial,sans-serif}
 button{border:0;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
-.app{max-width:500px;margin:auto;min-height:100vh;background:linear-gradient(160deg,#17133b,#090d20);padding-bottom:85px}
-header{padding:17px;display:flex;align-items:center;justify-content:space-between;background:#21164b}
-.brand{font-size:23px;color:#e3baff;font-weight:bold}
-.profile{width:43px;height:43px;border-radius:50%;object-fit:cover;background:#39265d}
+.app{max-width:500px;margin:auto;min-height:100vh;padding-bottom:85px;position:relative;overflow:hidden;background:linear-gradient(#10052288,#10052299),radial-gradient(ellipse at 80% 25%,#a13bdf55,transparent 35%),linear-gradient(180deg,#10052b,#27075b 55%,#08051b)}
+header{height:65px;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;background:#16072de8;border-bottom:1px solid #b84cff;position:relative;z-index:2}
+.brand{font-size:23px;font-weight:bold;color:#efc5ff;text-shadow:0 0 12px #d34cff}
+.profile{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #e8aaff;background:#39265d}
 .login-screen{max-width:430px;margin:65px auto;padding:20px}
-.login-card{background:#191d3b;border:1px solid #51447b;border-radius:22px;padding:30px 20px;text-align:center}
-.login-card h1{color:#d7a5ff;margin:12px}
-.login-card p{color:#bbb;margin:15px 0;line-height:1.6}
+.login-card{background:#19102f;border:1px solid #8c43cb;border-radius:22px;padding:30px 20px;text-align:center}
+.login-card h1{color:#e7b5ff;margin:12px}
+.login-card p{color:#ddd;margin:15px 0;line-height:1.6}
 .google-btn{width:100%;padding:15px;border-radius:12px;background:white;color:#222;font-weight:bold;font-size:16px}
-#status{color:#ffd98b;margin-top:15px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.welcome{padding:22px 18px}
-.welcome p{color:#aaa;margin-top:8px;font-size:14px}
-.banner{margin:0 15px;padding:22px;border-radius:18px;background:linear-gradient(120deg,#7928ca,#4022a8,#e04fff)}
-.banner p{font-size:13px;margin-top:8px}
-.room-head{padding:20px 15px 12px;display:flex;justify-content:space-between;align-items:center}
-.room-head small{color:#c5a8ff}
-.connection{margin:0 15px;padding:10px 12px;border-radius:10px;background:#191d3b;color:#d9c7f5;font-size:12px;overflow-wrap:anywhere}
-.seat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding:10px 12px}
-.seat{min-width:0;min-height:112px;background:#191d3b;border:1px solid #40336d;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 2px}
-.seat.me{border:2px solid #d7a5ff;background:#28204d}
-.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7928ca,#e04fff);font-size:21px;overflow:hidden}
+#status{color:#ffd98b;margin-top:15px;font-size:13px}
+.room-title{margin:12px;padding:14px;border:1px solid #c05bff;border-radius:17px;background:#390c67dd;box-shadow:0 0 15px #a42cff66}
+.room-title h2{font-size:18px}
+.room-title p{font-size:12px;margin-top:5px;color:#f4dfff}
+.room-meta{display:flex;justify-content:space-between;margin-top:10px;font-size:12px}
+.connection{margin:10px 12px;padding:10px;background:#180b35dd;border:1px solid #7041a2;border-radius:10px;font-size:12px;overflow-wrap:anywhere}
+.scenery{height:165px;position:relative;margin:0 12px;overflow:hidden;border-radius:15px;background:linear-gradient(#17053b,#501080 55%,#10082e);border:1px solid #8b3dd2}
+.moon{position:absolute;right:22px;top:15px;width:55px;height:55px;border-radius:50%;background:#fff0cb;box-shadow:0 0 24px #f8caff}
+.moon:after{content:"";position:absolute;width:52px;height:52px;left:12px;top:-5px;border-radius:50%;background:#32105c}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffb8ff 1px,transparent 1.5px);background-size:39px 34px,57px 49px;background-position:5px 3px,18px 12px}
+.lake{position:absolute;left:0;right:0;bottom:0;height:57px;background:linear-gradient(180deg,#8f31d7,#25094d);clip-path:polygon(0 10%,100% 0,100% 100%,0 100%)}
+.reflection{position:absolute;right:25px;bottom:8px;width:50px;height:35px;background:linear-gradient(#f5baff66,transparent);filter:blur(5px)}
+.rose{position:absolute;bottom:12px;font-size:24px;filter:drop-shadow(0 0 7px #ff4bca)}
+.rose.one{left:12px}.rose.two{left:43px;bottom:20px}.rose.three{right:12px}
+.couple{position:absolute;right:55px;bottom:25px;width:65px;height:55px}
+.person{position:absolute;bottom:0;width:23px;height:39px;background:#10091c;border-radius:13px 13px 5px 5px}
+.person:before{content:"";position:absolute;top:-13px;left:4px;width:16px;height:16px;background:#130b1c;border-radius:50%}
+.person.a{left:3px;transform:rotate(-8deg)}
+.person.b{right:3px;transform:rotate(8deg);height:34px}
+.seat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:12px 9px}
+.seat{min-width:0;min-height:103px;border:1px solid #b34aff;border-radius:16px;background:linear-gradient(150deg,#421276ed,#16092feF);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 2px;box-shadow:0 0 10px #a42cff55}
+.seat.me{border:2px solid #ffe17b}
+.avatar{width:41px;height:41px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7928ca,#e04fff);overflow:hidden;border:2px solid #f1c2ff}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.seat-name{font-size:11px;font-weight:bold;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.role{font-size:9px;color:#e4bdff}
-.mic{font-size:10px;color:#b8b7ca;text-align:center}
-.controls{margin:20px 15px;padding:18px;background:#191d3b;border-radius:18px}
-.controls h3{text-align:center;margin-bottom:15px}
-.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.control-grid button{padding:13px 5px;border-radius:12px;background:#30245a;color:white;font-size:12px}
-.control-grid button.active{background:#9b39d6}
-.notice{margin:15px;padding:15px;background:#191d3b;border-radius:14px;color:#bbb;font-size:12px;line-height:1.7}
+.seat-name{font-size:10px;font-weight:bold;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.role{font-size:9px;color:#ffe19a}
+.mic{font-size:9px;color:#e8d8ff}
+.controls{margin:8px 12px;padding:15px;background:#180b35ee;border:1px solid #7041a2;border-radius:17px}
+.controls h3{text-align:center;margin-bottom:13px;color:#f2d5ff}
+.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.control-grid button{padding:12px 3px;border-radius:11px;background:#482078;color:white;border:1px solid #9650c4;font-size:12px}
+.control-grid button.active{background:#a72ce2}
+.notice{margin:12px;padding:14px;background:#180b35;border:1px solid #58338b;border-radius:14px;font-size:12px;line-height:1.7}
 .logout{width:100%;padding:12px;background:#49305f;color:white;border-radius:10px;margin-top:12px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:500px;background:#11152d;display:flex;justify-content:space-around;padding:12px 2px;border-top:1px solid #393052;z-index:10}
-nav button{background:none;color:#c6b4df;font-size:11px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:500px;background:#100722f5;display:flex;justify-content:space-around;padding:11px 2px;border-top:1px solid #783cb0;z-index:5}
+nav button{background:none;color:#e3c9ff;font-size:11px}
 nav span{display:block;font-size:20px;margin-bottom:4px}
-button{-webkit-tap-highlight-color:transparent;user-select:none}
-@media(max-width:350px){
-.seat-grid{gap:5px;padding:8px 6px}
-.seat{min-height:94px;padding:6px 1px;gap:5px}
-.avatar{width:34px;height:34px;font-size:17px}
-.seat-name{font-size:9px}
-.role,.mic{font-size:8px}
-}
+@media(max-width:350px){.seat-grid{gap:4px;padding:8px 5px}.seat{min-height:90px}.avatar{width:34px;height:34px}.seat-name{font-size:8px}}
 </style>
 </head>
-
 <body>
-
 <div id="loginScreen" class="login-screen">
-  <div class="login-card">
-    <div style="font-size:50px">💜</div>
-    <h1>Zerin Chat</h1>
-    <p>আপনার Gmail Account দিয়ে লগইন করে ভয়েস কমিউনিটিতে যোগ দিন।</p>
-    <button class="google-btn" id="googleLogin">🌐 Google দিয়ে লগইন করুন</button>
-    <div id="status">লগইন করার জন্য Google বাটনে চাপ দিন।</div>
-  </div>
+ <div class="login-card">
+  <div style="font-size:50px">💜</div>
+  <h1>Zerin Chat</h1>
+  <p>আপনার Gmail Account দিয়ে লগইন করে ভয়েস কমিউনিটিতে যোগ দিন।</p>
+  <button class="google-btn" id="googleLogin">🌐 Google দিয়ে লগইন করুন</button>
+  <div id="status">লগইন করার জন্য Google বাটনে চাপ দিন।</div>
+ </div>
 </div>
-
 <div id="mainApp" class="app hidden">
 <header>
-  <div class="brand">💜 Zerin Chat</div>
-  <img id="profilePhoto" class="profile" alt="Profile">
+ <div class="brand">💜 Zerin Chat</div>
+ <img id="profilePhoto" class="profile" alt="Profile">
 </header>
-
-<section class="welcome">
-  <h2 id="welcomeName">স্বাগতম!</h2>
-  <p>আপনার বন্ধুদের সঙ্গে আড্ডায় যোগ দিন।</p>
+<section class="room-title">
+ <h2>🎙️ Music Lover Room 💕</h2>
+ <p>ভালোবাসা মানে একসাথে থাকা ❤️</p>
+ <div class="room-meta"><span>🌙 Purple Moon Lake</span><span id="seatCount">০/২০ সিট</span></div>
 </section>
-
-<section class="banner">
-  <h2>🎙️ Zerin Voice Club</h2>
-  <p>১৫টি মাইক্রোফোন সিটের রুমে স্বাগতম।</p>
-</section>
-
-<div class="room-head">
-  <h3>🎤 Live Voice Room</h3>
-  <small id="seatCount">০/১৫ সিট</small>
+<div class="scenery">
+ <div class="stars"></div><div class="moon"></div>
+ <div class="lake"></div><div class="reflection"></div>
+ <span class="rose one">🌹</span><span class="rose two">🌺</span><span class="rose three">🌹</span>
+ <div class="couple"><div class="person a"></div><div class="person b"></div></div>
 </div>
-
-<div id="connectionStatus" class="connection">
-  🔴 লাইভ রুমে এখনো যুক্ত হননি। Voice বাটনে চাপ দিন।
-</div>
-
+<div id="connectionStatus" class="connection">🔴 লাইভ রুমে এখনো যুক্ত হননি। Voice বাটনে চাপ দিন।</div>
 <div id="seatGrid" class="seat-grid"></div>
-
 <section class="controls">
-  <h3>🎛️ Room Controls</h3>
-  <div class="control-grid">
-    <button id="micBtn">🎤 মাইক চালু</button>
-    <button id="handBtn">✋ হাত তুলুন</button>
-    <button id="giftBtn">🎁 Gift</button>
-    <button id="chatBtn">💬 Chat</button>
-    <button id="voiceBtn">🔊 রুমে যোগ দিন</button>
-    <button id="logoutBtn">🚪 বের হন</button>
-  </div>
+ <h3>🎛️ Room Controls</h3>
+ <div class="control-grid">
+  <button id="micBtn">🎤 মাইক চালু</button>
+  <button id="handBtn">✋ হাত তুলুন</button>
+  <button id="giftBtn">🎁 Gift</button>
+  <button id="chatBtn">💬 Chat</button>
+  <button id="voiceBtn">🔊 রুমে যোগ দিন</button>
+  <button id="logoutBtn">🚪 বের হন</button>
+ </div>
 </section>
-
-<div class="notice">
-  💜 Zerin Chat Community<br>
-  লাইভ ভয়েস LiveKit সার্ভারের মাধ্যমে সংযুক্ত হয়।
-  <button class="logout" id="logoutBtn2">লগআউট</button>
+<div class="notice">💜 Zerin Chat Community<br>লাইভ ভয়েস LiveKit সার্ভারের মাধ্যমে সংযুক্ত হয়।
+ <button class="logout" id="logoutBtn2">লগআউট</button>
 </div>
-
 <nav>
-  <button id="homeNav"><span>🏠</span>Home</button>
-  <button id="roomsNav"><span>🎙️</span>Rooms</button>
-  <button id="chatNav"><span>💬</span>Chat</button>
-  <button id="walletNav"><span>💰</span>Wallet</button>
-  <button id="profileNav"><span>👤</span>Profile</button>
+ <button id="homeNav"><span>🏠</span>Home</button>
+ <button id="roomsNav"><span>🎙️</span>Rooms</button>
+ <button id="chatNav"><span>💬</span>Chat</button>
+ <button id="walletNav"><span>💎</span>Wallet</button>
+ <button id="profileNav"><span>👤</span>Profile</button>
 </nav>
 </div>
-
 <script type="module">
-
-import {
- initializeApp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
- getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,
- getRedirectResult,setPersistence,browserLocalPersistence,
- onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
- Room,RoomEvent,Track
-} from "https://esm.sh/livekit-client@2.15.6";
-
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,setPersistence,browserLocalPersistence,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{Room,RoomEvent,Track}from"https://esm.sh/livekit-client@2.15.6";
 const firebaseConfig={
  apiKey:"AIzaSyDLYHBs_DU34A7so1brYQG81h6XDutzE0E",
  authDomain:"zerin-chat.firebaseapp.com",
@@ -150,385 +123,123 @@ const firebaseConfig={
  appId:"1:658132711603:web:9b739daf96454d382618c6",
  measurementId:"G-7PXBG07PME"
 };
-
 const BACKEND_URL="https://zerin-chat-backend-1.onrender.com";
 const ROOM_NAME="zerin-main-room";
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const provider=new GoogleAuthProvider();
-
-auth.languageCode="bn";
-provider.setCustomParameters({prompt:"select_account"});
-
+const app=initializeApp(firebaseConfig),auth=getAuth(app),provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id);
-
-let currentUser=null;
-let room=null;
-let micOn=false;
-let handRaised=false;
-let connecting=false;
-
+auth.languageCode="bn";provider.setCustomParameters({prompt:"select_account"});
+let currentUser=null,room=null,micOn=false,handRaised=false,connecting=false;
 function friendlyError(e){
- if(e?.code==="auth/unauthorized-domain")
-  return "Firebase-এ ওয়েবসাইটের Domain অনুমোদন করতে হবে।";
-
- if(e?.code==="auth/popup-closed-by-user")
-  return "লগইন সম্পূর্ণ হওয়ার আগে Popup বন্ধ হয়েছে।";
-
- if(e?.name==="NotAllowedError")
-  return "মাইক্রোফোনের অনুমতি দেওয়া হয়নি। Chrome Site Settings থেকে Microphone Allow করুন।";
-
- if(e?.name==="NotFoundError")
-  return "ডিভাইসে মাইক্রোফোন পাওয়া যায়নি।";
-
- if(e?.name==="NotReadableError")
-  return "অন্য কোনো অ্যাপ মাইক্রোফোন ব্যবহার করছে।";
-
+ if(e?.code==="auth/unauthorized-domain")return"Firebase-এ ওয়েবসাইটের Domain অনুমোদন করতে হবে।";
+ if(e?.code==="auth/popup-closed-by-user")return"লগইন সম্পূর্ণ হওয়ার আগে Popup বন্ধ হয়েছে।";
+ if(e?.name==="NotAllowedError")return"মাইক্রোফোনের অনুমতি দেওয়া হয়নি।";
+ if(e?.name==="NotFoundError")return"ডিভাইসে মাইক্রোফোন পাওয়া যায়নি।";
  return e?.message||"একটি সমস্যা হয়েছে।";
 }
-
 function renderSeats(){
- const grid=$("seatGrid");
- grid.innerHTML="";
-
- const remote=room?.remoteParticipants
-  ? [...room.remoteParticipants.values()]
-  : [];
-
+ const grid=$("seatGrid");grid.innerHTML="";
+ const remote=room?.remoteParticipants?[...room.remoteParticipants.values()]:[];
  const people=[];
-
- if(room?.localParticipant){
-  people.push({p:room.localParticipant,me:true});
- }else if(currentUser){
-  people.push({
-   p:{
-    identity:currentUser.uid,
-    name:currentUser.displayName
-   },
-   me:true
-  });
- }
-
+ if(room?.localParticipant)people.push({p:room.localParticipant,me:true});
+ else if(currentUser)people.push({p:{identity:currentUser.uid,name:currentUser.displayName},me:true});
  remote.forEach(p=>people.push({p,me:false}));
-
- people.slice(0,15).forEach(({p,me})=>{
-  const seat=document.createElement("div");
-  seat.className="seat"+(me?" me":"");
-
-  const avatar=document.createElement("div");
-  avatar.className="avatar";
-
-  if(me&&currentUser?.photoURL){
-   const img=document.createElement("img");
-   img.src=currentUser.photoURL;
-   img.alt="Profile";
-   avatar.appendChild(img);
-  }else{
-   avatar.textContent=me?"👤":"🎤";
-  }
-
-  const name=document.createElement("div");
-  name.className="seat-name";
-  name.textContent=p.name||(me?"আপনি":"সদস্য");
-
-  const role=document.createElement("div");
-  role.className="role";
-  role.textContent=me?"💜 আপনি":"সদস্য";
-
-  const mic=document.createElement("div");
-  mic.className="mic";
-
+ people.slice(0,20).forEach(({p,me})=>{
+  const seat=document.createElement("div");seat.className="seat"+(me?" me":"");
+  const avatar=document.createElement("div");avatar.className="avatar";
+  if(me&&currentUser?.photoURL){const img=document.createElement("img");img.src=currentUser.photoURL;img.alt="Profile";avatar.appendChild(img)}
+  else avatar.textContent=me?"👤":"🎤";
+  const name=document.createElement("div");name.className="seat-name";name.textContent=p.name||(me?"আপনি":"সদস্য");
+  const role=document.createElement("div");role.className="role";role.textContent=me?"💜 আপনি":"সদস্য";
+  const mic=document.createElement("div");mic.className="mic";
   const pub=p.getTrackPublication?.(Track.Source.Microphone);
-
-  mic.textContent=p.isSpeaking
-   ?"🗣️ বলছেন"
-   :(pub&&!pub.isMuted?"🎤 Mic On":"🔇 Mic Off");
-
-  seat.append(avatar,name,role,mic);
-  grid.appendChild(seat);
+  mic.textContent=p.isSpeaking?"🗣️ বলছেন":(pub&&!pub.isMuted?"🎤 Mic On":"🔇 Mic Off");
+  seat.append(avatar,name,role,mic);grid.appendChild(seat);
  });
-
- for(let i=people.length;i<15;i++){
-  const seat=document.createElement("div");
-  seat.className="seat";
-  seat.innerHTML=
-   '<div class="avatar">🎤</div>'+
-   '<div class="seat-name">খালি '+(i+1)+'</div>'+
-   '<div class="role">খালি সিট</div>'+
-   '<div class="mic">খালি</div>';
+ for(let i=people.length;i<20;i++){
+  const seat=document.createElement("div");seat.className="seat";
+  seat.innerHTML='<div class="avatar">＋</div><div class="seat-name">খালি '+(i+1)+'</div><div class="role">খালি সিট</div><div class="mic">🎤</div>';
   grid.appendChild(seat);
  }
-
- $("seatCount").textContent=Math.min(people.length,15)+"/১৫ সিট";
+ $("seatCount").textContent=Math.min(people.length,20)+"/২০ সিট";
 }
-
 async function connectVoice(){
-
- if(!currentUser){
-  alert("আগে Google দিয়ে লগইন করুন।");
-  return;
- }
-
- if(room?.state==="connected")return;
- if(connecting)return;
-
- connecting=true;
- $("voiceBtn").disabled=true;
- $("voiceBtn").textContent="সংযোগ হচ্ছে...";
+ if(!currentUser){alert("আগে Google দিয়ে লগইন করুন।");return}
+ if(room?.state==="connected"||connecting)return;
+ connecting=true;$("voiceBtn").disabled=true;$("voiceBtn").textContent="সংযোগ হচ্ছে...";
  $("connectionStatus").textContent="🟡 LiveKit সার্ভারে সংযোগ হচ্ছে...";
-
  let liveRoom=null;
-
  try{
   const idToken=await currentUser.getIdToken(true);
-
-  const response=await fetch(BACKEND_URL+"/get-token",{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "Authorization":"Bearer "+idToken
-   },
-   body:JSON.stringify({roomName:ROOM_NAME})
-  });
-
+  const response=await fetch(BACKEND_URL+"/get-token",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({roomName:ROOM_NAME})});
   const data=await response.json().catch(()=>({}));
-
-  if(!response.ok){
-   throw new Error(data.error||"Token request failed ("+response.status+")");
-  }
-
-  if(!data.token||!data.url){
-   throw new Error("Backend থেকে LiveKit token বা URL পাওয়া যায়নি।");
-  }
-
-  liveRoom=new Room({
-   adaptiveStream:true,
-   dynacast:true
-  });
-
+  if(!response.ok)throw new Error(data.error||"Token request failed ("+response.status+")");
+  if(!data.token||!data.url)throw new Error("Backend থেকে LiveKit token বা URL পাওয়া যায়নি।");
+  liveRoom=new Room({adaptiveStream:true,dynacast:true});
   liveRoom.on(RoomEvent.ParticipantConnected,renderSeats);
   liveRoom.on(RoomEvent.ParticipantDisconnected,renderSeats);
   liveRoom.on(RoomEvent.ActiveSpeakersChanged,renderSeats);
   liveRoom.on(RoomEvent.TrackMuted,renderSeats);
   liveRoom.on(RoomEvent.TrackUnmuted,renderSeats);
-
-  liveRoom.on(RoomEvent.TrackSubscribed,(track)=>{
-   if(track.kind===Track.Kind.Audio){
-    const el=track.attach();
-    el.autoplay=true;
-    el.style.display="none";
-    document.body.appendChild(el);
-   }
+  liveRoom.on(RoomEvent.TrackSubscribed,track=>{
+   if(track.kind===Track.Kind.Audio){const el=track.attach();el.autoplay=true;el.style.display="none";document.body.appendChild(el)}
    renderSeats();
   });
-
-  liveRoom.on(RoomEvent.TrackUnsubscribed,track=>{
-   track.detach().forEach(el=>el.remove());
-   renderSeats();
-  });
-
+  liveRoom.on(RoomEvent.TrackUnsubscribed,track=>{track.detach().forEach(el=>el.remove());renderSeats()});
   liveRoom.on(RoomEvent.Disconnected,()=>{
-   micOn=false;
-   room=null;
-   $("micBtn").textContent="🎤 মাইক চালু";
-   $("micBtn").classList.remove("active");
+   micOn=false;room=null;$("micBtn").textContent="🎤 মাইক চালু";
    $("voiceBtn").textContent="🔊 রুমে যোগ দিন";
-   $("connectionStatus").textContent="🔴 লাইভ রুম থেকে বিচ্ছিন্ন হয়েছেন।";
-   renderSeats();
+   $("connectionStatus").textContent="🔴 লাইভ রুম থেকে বিচ্ছিন্ন হয়েছেন।";renderSeats();
   });
-
-  await liveRoom.connect(data.url,data.token);
-  room=liveRoom;
-
+  await liveRoom.connect(data.url,data.token);room=liveRoom;
   $("voiceBtn").textContent="🟢 রুমে যুক্ত";
   $("connectionStatus").textContent="🟢 লাইভ রুমে যুক্ত হয়েছেন। অন্যদের কথা শুনতে পারবেন।";
-
   renderSeats();
-
  }catch(e){
-  console.error("LiveKit connection error:",e);
-
-  if(liveRoom){
-   try{await liveRoom.disconnect()}catch{}
-  }
-
-  room=null;
-
-  $("connectionStatus").textContent="সংযোগ হয়নি: "+friendlyError(e);
-
+  console.error(e);if(liveRoom){try{await liveRoom.disconnect()}catch{}}
+  room=null;$("connectionStatus").textContent="সংযোগ হয়নি: "+friendlyError(e);
   alert("লাইভ রুমে যুক্ত হওয়া যায়নি:\n"+friendlyError(e));
-
- }finally{
-  connecting=false;
-  $("voiceBtn").disabled=false;
- }
+ }finally{connecting=false;$("voiceBtn").disabled=false}
 }
-
 async function toggleMic(){
-
- if(!room||room.state!=="connected"){
-  alert("আগে Voice বাটনে চাপ দিয়ে রুমে যোগ দিন।");
-  return;
- }
-
+ if(!room||room.state!=="connected"){alert("আগে Voice বাটনে চাপ দিয়ে রুমে যোগ দিন।");return}
  $("micBtn").disabled=true;
-
  try{
-
-  if(!micOn){
-
-   if(!navigator.mediaDevices?.getUserMedia){
-    throw new Error("এই ব্রাউজারে মাইক্রোফোন সুবিধা পাওয়া যাচ্ছে না।");
-   }
-
-   await room.localParticipant.setMicrophoneEnabled(true);
-   micOn=true;
-
-  }else{
-
-   await room.localParticipant.setMicrophoneEnabled(false);
-   micOn=false;
-
-  }
-
-  $("micBtn").textContent=micOn
-   ?"🔇 মাইক বন্ধ"
-   :"🎤 মাইক চালু";
-
-  $("micBtn").classList.toggle("active",micOn);
-
-  $("connectionStatus").textContent=micOn
-   ?"🟢 মাইক্রোফোন চালু হয়েছে।"
-   :"🔇 মাইক্রোফোন বন্ধ আছে।";
-
-  renderSeats();
-
- }catch(e){
-
-  micOn=false;
-
-  $("micBtn").textContent="🎤 মাইক চালু";
-  $("micBtn").classList.remove("active");
-
-  console.error("Microphone error:",e);
-
-  alert(
-   "মাইক্রোফোন চালু হয়নি।\n"+
-   "সমস্যা: "+(e.name||"UnknownError")+
-   "\nবিস্তারিত: "+friendlyError(e)
-  );
-
- }finally{
-  $("micBtn").disabled=false;
- }
+  await room.localParticipant.setMicrophoneEnabled(!micOn);micOn=!micOn;
+  $("micBtn").textContent=micOn?"🔇 মাইক বন্ধ":"🎤 মাইক চালু";
+  $("micBtn").classList.toggle("active",micOn);renderSeats();
+ }catch(e){micOn=false;alert("মাইক্রোফোন চালু হয়নি:\n"+friendlyError(e))}
+ finally{$("micBtn").disabled=false}
 }
-
 $("googleLogin").onclick=async()=>{
- try{
-  $("googleLogin").disabled=true;
-  $("status").textContent="Google Login হচ্ছে...";
-  await signInWithPopup(auth,provider);
- }catch(e){
-
-  if(e.code==="auth/popup-blocked"){
-   try{
-    await signInWithRedirect(auth,provider);
-    return;
-   }catch(x){
-    $("status").textContent=friendlyError(x);
-   }
-  }else{
-   $("status").textContent=friendlyError(e);
-  }
-
+ try{$("googleLogin").disabled=true;$("status").textContent="Google Login হচ্ছে...";await signInWithPopup(auth,provider)}
+ catch(e){
+  if(e.code==="auth/popup-blocked"){try{await signInWithRedirect(auth,provider);return}catch(x){$("status").textContent=friendlyError(x)}}
+  else $("status").textContent=friendlyError(e);
   $("googleLogin").disabled=false;
  }
 };
-
-try{
- await setPersistence(auth,browserLocalPersistence);
- await getRedirectResult(auth);
-}catch(e){
- $("status").textContent=friendlyError(e);
-}
-
+try{await setPersistence(auth,browserLocalPersistence);await getRedirectResult(auth)}
+catch(e){$("status").textContent=friendlyError(e)}
 onAuthStateChanged(auth,user=>{
-
- if(user){
-
-  currentUser=user;
-
-  $("loginScreen").classList.add("hidden");
-  $("mainApp").classList.remove("hidden");
-
-  $("welcomeName").textContent="স্বাগতম, "+(user.displayName||"বন্ধু")+"!";
-  $("profilePhoto").src=user.photoURL||"";
-
-  renderSeats();
-
- }else{
-
-  currentUser=null;
-
-  $("mainApp").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-
-  renderSeats();
- }
+ if(user){currentUser=user;$("loginScreen").classList.add("hidden");$("mainApp").classList.remove("hidden");$("profilePhoto").src=user.photoURL||"";renderSeats()}
+ else{currentUser=null;$("mainApp").classList.add("hidden");$("loginScreen").classList.remove("hidden");renderSeats()}
 });
-
-$("voiceBtn").onclick=connectVoice;
-$("micBtn").onclick=toggleMic;
-
-$("handBtn").onclick=()=>{
- handRaised=!handRaised;
- $("handBtn").textContent=handRaised?"✋ হাত নামান":"✋ হাত তুলুন";
- $("handBtn").classList.toggle("active",handRaised);
-};
-
+$("voiceBtn").onclick=connectVoice;$("micBtn").onclick=toggleMic;
+$("handBtn").onclick=()=>{handRaised=!handRaised;$("handBtn").textContent=handRaised?"✋ হাত নামান":"✋ হাত তুলুন";$("handBtn").classList.toggle("active",handRaised)};
 $("giftBtn").onclick=()=>alert("Gift ও Diamond Wallet এখনো তৈরি করা হয়নি।");
-$("chatBtn").onclick=()=>alert("Live chat এখনো তৈরি করা হয়নি।");
+$("chatBtn").onclick=()=>alert("Live Chat এখনো তৈরি করা হয়নি।");
 $("chatNav").onclick=()=>alert("Chat System এখনো সংযুক্ত করা হয়নি।");
 $("walletNav").onclick=()=>alert("Wallet System এখনো সংযুক্ত করা হয়নি।");
 $("profileNav").onclick=()=>alert("Profile System এখনো সংযুক্ত করা হয়নি।");
-
-$("homeNav").onclick=()=>{
- window.scrollTo({top:0,behavior:"smooth"});
-};
-
-$("roomsNav").onclick=()=>{
- $("seatGrid").scrollIntoView({behavior:"smooth"});
-};
-
+$("homeNav").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+$("roomsNav").onclick=()=>$("seatGrid").scrollIntoView({behavior:"smooth"});
 async function logout(){
-
- try{
-
-  if(room){
-   await room.disconnect();
-   room=null;
-  }
-
-  micOn=false;
-  handRaised=false;
-
-  await signOut(auth);
-
- }catch(e){
-  alert(friendlyError(e));
- }
+ try{if(room){await room.disconnect();room=null}micOn=false;handRaised=false;await signOut(auth)}
+ catch(e){alert(friendlyError(e))}
 }
-
-$("logoutBtn").onclick=logout;
-$("logoutBtn2").onclick=logout;
-
-window.addEventListener("beforeunload",()=>{
- if(room)room.disconnect();
-});
-
+$("logoutBtn").onclick=logout;$("logoutBtn2").onclick=logout;
+window.addEventListener("beforeunload",()=>{if(room)room.disconnect()});
 renderSeats();
-
 </script>
 </body>
 </html>
