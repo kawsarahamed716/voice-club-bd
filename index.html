@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="bn">
 <head>
@@ -7,781 +6,276 @@
 <meta name="theme-color" content="#7928CA">
 <title>Zerin Chat 💜</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--purple:#7928ca;--panel:rgba(20,10,38,.72);--line:rgba(255,255,255,.3)}
-body{background:#09051b;color:white;font-family:Arial,sans-serif;min-height:100dvh}
-button{border:0;cursor:pointer;color:inherit;font:inherit}
-button:disabled{opacity:.5;cursor:not-allowed}
-.hidden{display:none!important}
-.app{max-width:500px;margin:auto;height:100dvh;min-height:560px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#100522,#5b168b,#210b46)}
-.app:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wallpaper,linear-gradient(135deg,#100522,#5b168b,#210b46)) center/cover no-repeat}
-header{height:56px;flex:0 0 56px;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;background:#10081dcc;border-bottom:1px solid var(--line)}
-.brand{font-size:22px;font-weight:bold;color:#efc5ff}
-.profile{width:39px;height:39px;border-radius:50%;object-fit:cover;border:2px solid #e8aaff;background:#39265d}
-#screenHost{flex:1;min-height:0;overflow:hidden}
-.screen{height:100%;overflow-y:auto;padding:9px 10px 14px;display:none}
-.screen.active{display:block}
-.room-title,.panel,.connection,.notice{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px;backdrop-filter:blur(6px)}
-.room-title h2{font-size:17px}
-.room-title p{font-size:11px;margin-top:5px}
-.room-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:11px}
-.connection{margin:8px 0;font-size:11px;overflow-wrap:anywhere}
-.section-title{font-size:14px;text-align:center;margin:7px 0 9px}
-.seat-heading{display:flex;align-items:center;justify-content:space-between;margin:12px 2px 7px;font-size:13px}
-.seat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.seat{min-width:0;aspect-ratio:1;border:1.5px solid #b9e9c1;border-radius:50%;background:#1b784c66;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;overflow:hidden}
-.seat.vip{border-color:#ffd86c;background:#8e641c77}
-.seat.locked{border-color:#aaa;background:#211b2c}
-.seat.me{box-shadow:0 0 0 2px #fff,0 0 12px #ffe17b}
-.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#39265d;font-size:20px;overflow:hidden;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.seat-name{font-size:8px;font-weight:bold;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.seat-info{font-size:7px;text-align:center}
-.panel{margin:9px 0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.action{min-height:39px;padding:7px 3px;border-radius:9px;background:#592d83;border:1px solid var(--line);font-size:11px}
-.action.active{background:#9b42d0}
-.primary,.secondary{width:100%;padding:11px;border-radius:10px;margin-top:8px}
-.primary{background:#8c32c9}
-.secondary{background:#34204f;border:1px solid var(--line)}
-.small{font-size:11px;line-height:1.7;color:#fff}
-.notice{font-size:12px;line-height:1.7}
-nav{height:60px;flex:0 0 60px;display:flex;justify-content:space-around;align-items:center;background:#0c0519f2;border-top:1px solid var(--line);z-index:3}
-nav button{background:none;color:#ddd;font-size:10px;min-width:18%;padding:4px 0}
-nav button.active{color:#efc5ff}
-nav span{display:block;font-size:19px;margin-bottom:2px}
-.login-screen{max-width:430px;margin:55px auto;padding:18px}
-.login-card{background:#19102f;border:1px solid #8c43cb;border-radius:22px;padding:26px 18px;text-align:center}
-.login-card h1{color:#e7b5ff;margin:10px}
-.login-card p{color:#ddd;margin:12px 0;line-height:1.6;font-size:13px}
-.google-btn{width:100%;padding:14px;border-radius:12px;background:white;color:#222;font-weight:bold}
-#status{color:#ffd98b;margin-top:14px;font-size:12px}
-input[type=file]{display:none}
-.upload-label{display:block;text-align:center;padding:11px;border-radius:10px;background:#482078;border:1px solid var(--line);margin-top:8px;font-size:12px}
-.profile-preview{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #e8aaff;background:#39265d}
-.emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.emoji-btn{padding:8px 2px;border-radius:10px;background:#321052;font-size:23px;border:1px solid var(--line)}
-#effectLayer{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
-.floating-effect{position:absolute;bottom:15%;font-size:42px;animation:floatUp 2.6s ease-out forwards}
-@keyframes floatUp{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translateY(-70vh) rotate(25deg) scale(1.7);opacity:0}}
-@media(max-height:680px){.avatar{width:28px;height:28px}.seat-grid{gap:3px}.panel{padding:8px;margin:6px 0}}
+:root{--purple:#7928ca;--bg:#090516;--panel:#1b1030;--line:#75409b;--text:#fff;--muted:#c9bfd5;--green:#278b59;--gold:#d9a83e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--purple);color:white}.light{background:white;color:#21152d}.secondary{background:#342447;color:white;border:1px solid #67458a}.danger{background:#9b2d49;color:white}
+header{position:sticky;top:0;z-index:5;background:#160b27;border-bottom:1px solid var(--line);padding:13px 15px;display:flex;align-items:center;justify-content:space-between}
+header strong{font-size:20px;color:#e9baff}header small{color:var(--muted)}
+main{max-width:900px;margin:auto;padding:16px 13px 90px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);line-height:1.5}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #76518f;background:#10091c;color:white;margin:7px 0 12px}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.hidden{display:none!important}.status{font-size:13px;color:#f0d68c;min-height:20px;white-space:pre-wrap}
+.login{max-width:540px;margin:12vh auto;text-align:center;padding:28px 20px}.heart{font-size:60px}.login h1{color:#e4aaff;font-size:38px;margin:8px}
+.login button{width:100%;padding:17px;margin-top:14px;font-size:18px}
+.room-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin:15px 0}.tabs button{flex:1}
+.seat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.seat{background:#174d39;border:1px solid #3fa977;border-radius:12px;min-height:76px;padding:7px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:white;overflow:hidden}
+.seat.vip{background:#493515;border-color:#d5a83c}.seat.taken{background:#383044;border-color:#71617f}.seat.locked{background:#211b2c;border-color:#62566d;opacity:.8}
+.seat .num{font-size:11px;color:#e6d9f3}.seat .who{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat .symbol{font-size:19px}.legend{font-size:12px;color:var(--muted);margin:9px 0}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.actions button{width:100%}
+footer{position:fixed;bottom:0;left:0;right:0;background:#160b27;border-top:1px solid var(--line);padding:10px;display:flex;justify-content:space-around;color:#d9cbe6;font-size:12px}
+@media(max-width:380px){.seat-grid{gap:4px}.seat{min-height:68px}.seat .who{font-size:10px}}
 </style>
 </head>
 <body>
-<div id="effectLayer"></div>
+<header><strong>💜 Zerin Chat</strong><small id="userLabel">লগইন করা হয়নি</small></header>
 
-<div id="loginScreen" class="login-screen">
- <div class="login-card">
-  <div style="font-size:48px">💜</div>
-  <h1>Zerin Chat</h1>
+<section id="loginScreen" class="login card">
+  <div class="heart">💜</div><h1>Zerin Chat</h1>
   <p>আপনার Gmail Account দিয়ে লগইন করে ভয়েস কমিউনিটিতে যোগ দিন।</p>
-  <button class="google-btn" id="googleLogin">🌐 Google দিয়ে লগইন করুন</button>
-  <div id="status">লগইন করার জন্য Google বাটনে চাপ দিন।</div>
- </div>
-</div>
-
-<div id="mainApp" class="app hidden">
-<header>
- <div class="brand">💜 Zerin Chat</div>
- <img id="profilePhoto" class="profile" alt="DP">
-</header>
-
-<div id="screenHost">
-<section id="roomsScreen" class="screen active">
- <div class="room-title">
-  <h2>🎙️ Music Lover Room 💕</h2>
-  <p>ভালোবাসা মানে একসাথে থাকা ❤️</p>
-  <div class="room-meta">
-   <span>🌙 Purple Moon Lake</span>
-   <span id="seatCount">০/৩০ সিট</span>
-  </div>
- </div>
-
- <div id="connectionStatus" class="connection">🔴 রুমে এখনো যুক্ত হননি।</div>
-
- <div class="seat-heading">
-  <b>🟢 Free Seats</b><span>১৫টি সিট</span>
- </div>
- <div id="freeSeatGrid" class="seat-grid"></div>
-
- <div class="seat-heading">
-  <b>👑 VIP Seats</b><span id="vipStatus">১৫টি সিট</span>
- </div>
- <div id="vipSeatGrid" class="seat-grid"></div>
-
- <section class="panel">
-  <h3 class="section-title">🎛️ Room Controls</h3>
-  <div class="grid3">
-   <button class="action" id="micBtn">🎤 মাইক চালু</button>
-   <button class="action" id="handBtn">✋ হাত তুলুন</button>
-   <button class="action" id="giftBtn">🎁 Gift</button>
-   <button class="action" id="chatBtn">💬 Chat</button>
-   <button class="action" id="voiceBtn">🔊 রুমে যোগ দিন</button>
-   <button class="action" id="leaveBtn">🚪 রুম ছাড়ুন</button>
-  </div>
-  <p class="small" style="margin-top:8px">মাইক চালু করতে প্রথমে রুমে যোগ দিয়ে একটি খালি সিট নিতে হবে।</p>
- </section>
-
- <section class="panel">
-  <h3 class="section-title">💎 VIP Seat Upgrade</h3>
-  <p class="small" id="upgradeInfo">VIP সিট আনলক করতে ২০০০ ভার্চুয়াল ডায়মন্ড প্রয়োজন।</p>
-  <button class="primary" id="upgradeBtn">💎 ২০০০ ডায়মন্ডে VIP আনলক</button>
- </section>
+  <button id="googleLogin" class="light">🌐 Google দিয়ে লগইন করুন</button>
+  <div id="loginStatus" class="status"></div>
 </section>
 
-<section id="homeScreen" class="screen">
- <section class="panel">
-  <h3 class="section-title">💜 Zerin Chat Community</h3>
-  <p class="small">স্বাগতম! Music Lover Room-এ যোগ দিতে নিচের বাটনে চাপ দিন।</p>
-  <button class="primary" id="goRoomBtn">🎙️ রুমে প্রবেশ করুন</button>
- </section>
- <div class="notice">🎧 লাইভ ভয়েস রুমে যোগ দিতে Rooms ট্যাব ব্যবহার করুন।</div>
-</section>
+<main id="appScreen" class="hidden">
+  <section class="card">
+    <h2>রুমে প্রবেশ করুন</h2>
+    <label for="roomName">Room Name</label>
+    <input id="roomName" value="zerin-main-room" maxlength="80" autocomplete="off">
+    <div class="row">
+      <button id="joinRoom" class="primary">রুমে Join করুন</button>
+      <button id="createRoom" class="secondary">নতুন Room তৈরি</button>
+    </div>
+    <div id="roomStatus" class="status"></div>
+  </section>
 
-<section id="chatScreen" class="screen">
- <section class="panel">
-  <h3 class="section-title">💬 Chat</h3>
-  <p class="small">চ্যাটের পূর্ণ ব্যবস্থা এখনো তৈরি হয়নি।</p>
- </section>
-</section>
+  <section id="roomPanel" class="hidden">
+    <div class="card">
+      <div class="room-head"><h2 id="roomTitle">Voice Room</h2><span id="roomRole" class="legend"></span></div>
+      <p id="roomDescription">প্রথমে Listener হিসেবে যুক্ত হবেন। কথা বলতে খালি সিট নিন।</p>
+      <div class="tabs">
+        <button id="freeTab" class="primary">🟢 Free Seats (15)</button>
+        <button id="vipTab" class="secondary">👑 VIP Seats (15)</button>
+      </div>
+      <div class="legend">সব সিট: ৫টি করে প্রতি সারিতে। ধূসর সিটে সদস্য বসে আছেন।</div>
+      <div id="seatGrid" class="seat-grid"></div>
+      <div class="legend" id="seatLegend">সবুজ = Free · সোনালি = VIP · ধূসর = দখল করা</div>
+      <div class="status" id="seatStatus"></div>
+    </div>
 
-<section id="walletScreen" class="screen">
- <section class="panel">
-  <h3 class="section-title">💎 Wallet</h3>
-  <p id="walletBalance">ডায়মন্ড ব্যালেন্স: লোড হচ্ছে...</p>
-  <p class="small" style="margin-top:8px">এটি পরীক্ষামূলক ভার্চুয়াল ডায়মন্ড ব্যালেন্স।</p>
- </section>
-</section>
+    <div class="card">
+      <h2>ভয়েস কন্ট্রোল</h2>
+      <div class="actions">
+        <button id="micButton" class="secondary" disabled>🎙️ মাইক্রোফোন বন্ধ</button>
+        <button id="leaveSeat" class="secondary" disabled>সিট ছেড়ে দিন</button>
+        <button id="unlockVip" class="primary">👑 VIP Unlock (২০০০ ডায়মন্ড)</button>
+        <button id="disconnect" class="danger">রুম থেকে বের হন</button>
+      </div>
+      <p id="micInfo">Listener হিসেবে শুনতে পারবেন। কথা বলতে সিট নিতে হবে।</p>
+      <div id="diamondInfo" class="legend"></div>
+    </div>
+  </section>
+</main>
 
-<section id="profileScreen" class="screen">
- <section class="panel">
-  <h3 class="section-title">👤 আমার Profile ও DP</h3>
-  <div style="text-align:center">
-   <img id="profilePreview" class="profile-preview" alt="Profile">
-  </div>
-  <label class="upload-label" for="dpUpload">📷 নিজের DP আপলোড করুন</label>
-  <input id="dpUpload" type="file" accept="image/*">
-  <p class="small">DP আপাতত এই ডিভাইসে সংরক্ষিত থাকবে।</p>
- </section>
-
- <section class="panel">
-  <h3 class="section-title">🌌 Room Wallpaper</h3>
-  <p class="small">এখানে পরিবর্তন করলে আপাতত শুধু এই ডিভাইসে দেখা যাবে।</p>
-  <div class="grid3" style="margin-top:8px">
-   <button class="action" data-wall="purple">💜 Purple</button>
-   <button class="action" data-wall="blue">🌌 Blue</button>
-   <button class="action" data-wall="pink">🌸 Pink</button>
-   <button class="action" data-wall="green">🌿 Green</button>
-   <button class="action" data-wall="gold">🌟 Gold</button>
-   <button class="action" id="resetBg">Reset</button>
-  </div>
-  <label class="upload-label" for="bgUpload">🖼️ Background ছবি আপলোড</label>
-  <input id="bgUpload" type="file" accept="image/*">
- </section>
-
- <section class="panel">
-  <h3 class="section-title">✨ Animated Emojis</h3>
-  <div class="emoji-grid" id="emojiGrid"></div>
- </section>
-
- <section class="notice">
-  💜 Zerin Chat Community
-  <button class="secondary" id="logoutBtn">লগআউট</button>
- </section>
-</section>
-</div>
-
-<nav>
- <button id="homeNav"><span>🏠</span>Home</button>
- <button id="roomsNav" class="active"><span>🎙️</span>Rooms</button>
- <button id="chatNav"><span>💬</span>Chat</button>
- <button id="walletNav"><span>💎</span>Wallet</button>
- <button id="profileNav"><span>👤</span>Profile</button>
-</nav>
-</div>
+<footer><span>Home</span><span>Rooms</span><span>Voice</span><span>Profile</span></footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
- getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,
- getRedirectResult,setPersistence,browserLocalPersistence,
- onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {Room,RoomEvent,Track} from "https://esm.sh/livekit-client@2.15.6";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/+esm";
 
-const firebaseConfig={
- apiKey:"AIzaSyDLYHBs_SDU34A7so1brYQG81h6XDutzE0E",
- authDomain:"zerin-chat.firebaseapp.com",
- projectId:"zerin-chat",
- storageBucket:"zerin-chat.firebasestorage.app",
- messagingSenderId:"658132711603",
- appId:"1:658132711603:web:9b739daf96454d382618c6",
- measurementId:"G-7PXBG07PME"
+const firebaseConfig = {
+  apiKey: "AIzaSyDLYHBs_DU34A7so1brYQG81h6XDutzE0E",
+  authDomain: "zerin-chat.firebaseapp.com",
+  projectId: "zerin-chat",
+  storageBucket: "zerin-chat.firebasestorage.app",
+  messagingSenderId: "658132711603",
+  appId: "1:658132711603:web:9b739daf96454d382618c6",
+  measurementId: "G-7PXBG07PME"
 };
-
-const BACKEND_URL="https://zerin-chat-backend-1.onrender.com";
-const ROOM_NAME="zerin-main-room";
-const TOTAL_SEATS=30;
-const FREE_SEATS=15;
-const VIP_COST=2000;
-
-const firebaseApp=initializeApp(firebaseConfig);
-const auth=getAuth(firebaseApp);
-const provider=new GoogleAuthProvider();
-const $=id=>document.getElementById(id);
-
-auth.languageCode="bn";
+const BACKEND_URL = "https://zerin-chat-backend-1.onrender.com";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
 provider.setCustomParameters({prompt:"select_account"});
 
-let currentUser=null;
-let room=null;
-let roomState=null;
-let micOn=false;
-let handRaised=false;
-let connecting=false;
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let idToken = "";
+let liveRoom = null;
+let currentRoomName = "";
+let roomState = null;
+let mySeat = null;
+let micEnabled = false;
+let currentTab = "free";
+let refreshTimer = null;
 
-const EMOJIS=["😘","🤩","🥰","😍","🤗","🤭","🤔","🤫","🫣","😏","😡","💋","👍","🙏","💃","❤️","💜","💖","🌹","🌸","✨","⭐","🎉","😂","🥳"];
-
-const WALLS={
- purple:"linear-gradient(135deg,#100522,#5b168b,#210b46)",
- blue:"linear-gradient(135deg,#071d48,#347cc7,#080d2a)",
- pink:"linear-gradient(135deg,#4d1231,#df629d,#260a39)",
- green:"linear-gradient(135deg,#123c37,#56b89b,#071d24)",
- gold:"linear-gradient(135deg,#51330e,#e3ac47,#1e1027)"
-};
-
-function localKey(type){
- return "zerin_"+type+"_"+currentUser.uid;
+function setStatus(id,msg){$(id).textContent=msg||"";}
+async function api(path, method="GET", body=null){
+  if(!currentUser) throw new Error("আগে Google Login করুন");
+  idToken = await currentUser.getIdToken();
+  const options={method,headers:{Authorization:"Bearer "+idToken}};
+  if(body){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body);}
+  const response=await fetch(BACKEND_URL+path,options);
+  let data={};try{data=await response.json();}catch{}
+  if(!response.ok) throw new Error(data.message||data.error||"Server error ("+response.status+")");
+  return data;
 }
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-function friendlyError(e){
- if(e?.code==="auth/unauthorized-domain")return "Firebase-এ ওয়েবসাইটের Domain অনুমোদন করতে হবে।";
- if(e?.code==="auth/popup-closed-by-user")return "Google Login Popup বন্ধ হয়েছে।";
- if(e?.name==="NotAllowedError")return "মাইক্রোফোনের অনুমতি দেওয়া হয়নি।";
- return e?.message||"একটি সমস্যা হয়েছে।";
-}
-
-async function api(path,method="GET",body=null){
- const token=await currentUser.getIdToken();
- const options={
-  method,
-  headers:{Authorization:"Bearer "+token}
- };
- if(body!==null){
-  options.headers["Content-Type"]="application/json";
-  options.body=JSON.stringify(body);
- }
- const response=await fetch(BACKEND_URL+path,options);
- const data=await response.json().catch(()=>({}));
- if(!response.ok)throw new Error(data.message||data.error||"Server request failed");
- return data;
-}
-
-function showScreen(name){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- $(name+"Screen").classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- $(name+"Nav").classList.add("active");
- $("screenHost").scrollTop=0;
-}
-
-function savedPhoto(){
- return localStorage.getItem(localKey("dp"));
-}
-
-function updateProfileImage(){
- const photo=savedPhoto()||currentUser?.photoURL||"";
- $("profilePhoto").src=photo;
- $("profilePreview").src=photo;
-}
-
-function showEffect(emoji){
- const el=document.createElement("div");
- el.className="floating-effect";
- el.textContent=emoji;
- el.style.left=(10+Math.random()*75)+"%";
- $("effectLayer").appendChild(el);
- setTimeout(()=>el.remove(),2800);
-}
-
-function renderEmojiButtons(){
- const grid=$("emojiGrid");
- grid.innerHTML="";
- EMOJIS.forEach(emoji=>{
-  const b=document.createElement("button");
-  b.className="emoji-btn";
-  b.textContent=emoji;
-  b.onclick=()=>sendEmoji(emoji);
-  grid.appendChild(b);
- });
-}
-
-async function sendEmoji(emoji){
- showEffect(emoji);
- if(!room||room.state!=="connected")return;
- try{
-  const payload={type:"room-emoji",emoji};
-  await room.localParticipant.publishData(
-   new TextEncoder().encode(JSON.stringify(payload)),
-   {reliable:true}
-  );
- }catch(e){console.error(e)}
-}
-
-function receiveRoomData(payload){
- try{
-  const message=JSON.parse(new TextDecoder().decode(payload));
-  if(message.type==="room-emoji"&&EMOJIS.includes(message.emoji)){
-   showEffect(message.emoji);
+$("googleLogin").addEventListener("click",async()=>{
+  setStatus("loginStatus","Google Login হচ্ছে...");
+  try{await signInWithPopup(auth,provider);}
+  catch(error){
+    if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(error.code)){
+      await signInWithRedirect(auth,provider);
+    }else{
+      setStatus("loginStatus","Firebase: "+error.code+" — "+error.message);
+    }
   }
- }catch(e){console.warn("Invalid room data")}
-}
-
-async function loadRoomState(){
- const data=await api("/room-state?roomName="+encodeURIComponent(ROOM_NAME));
- roomState=data;
- updateRoomUI();
-}
-
-function updateRoomUI(){
- if(!roomState)return;
-
- const vipOpen=roomState.vipUnlocked===true||roomState.vipFree===true;
-
- $("upgradeInfo").textContent=vipOpen
-  ?(roomState.vipFree?"👑 এই রুমে সব VIP সিট ফ্রি।":"🎉 এই রুমের VIP সিট আনলক হয়েছে।")
-  :"১৫টি Free Seat আছে। VIP খুলতে ২০০০ ভার্চুয়াল ডায়মন্ড প্রয়োজন।";
-
- $("upgradeBtn").textContent=vipOpen
-  ?(roomState.vipFree?"👑 এই রুমে VIP ফ্রি":"✅ VIP আনলক হয়েছে")
-  :"💎 ২০০০ ডায়মন্ডে VIP আনলক";
-
- $("upgradeBtn").disabled=vipOpen;
-
- $("vipStatus").textContent=vipOpen?"১৫টি আনলক":"১৫টি লক";
-
- $("walletBalance").textContent=
-  "💎 ডায়মন্ড ব্যালেন্স: "+
-  Number(roomState.diamonds||0).toLocaleString("en-US");
-
- renderSeats();
-}
-
-function makeSeat(seatNumber,seatData,isVip,vipOpen){
- const seat=document.createElement("button");
- seat.className="seat"+(isVip?" vip":"");
-
- const mine=seatData?.uid===currentUser.uid;
- if(mine)seat.classList.add("me");
-
- if(isVip&&!vipOpen&&!seatData){
-  seat.classList.add("locked");
- }
-
- const avatar=document.createElement("div");
- avatar.className="avatar";
-
- if(mine&&(savedPhoto()||currentUser.photoURL)){
-  const img=document.createElement("img");
-  img.src=savedPhoto()||currentUser.photoURL;
-  img.alt="DP";
-  avatar.appendChild(img);
- }else{
-  avatar.textContent=seatData?"👤":(isVip&&!vipOpen?"🔒":"＋");
- }
-
- const name=document.createElement("div");
- name.className="seat-name";
- name.textContent=seatData
-  ?(mine?"আপনি":seatData.displayName||"সদস্য")
-  :(isVip&&!vipOpen?"লক করা":"খালি "+seatNumber);
-
- const info=document.createElement("div");
- info.className="seat-info";
- info.textContent=seatData
-  ?(mine?"💜 আপনার সিট":"🎤 বসেছেন")
-  :(isVip&&!vipOpen?"VIP Locked":isVip?"👑 VIP":"🟢 Free");
-
- seat.append(avatar,name,info);
-
- seat.onclick=async()=>{
-  if(seatData){
-   if(mine)await leaveSeat();
-   else alert("এই সিটে ইতিমধ্যে একজন বসে আছেন।");
-   return;
-  }
-  if(isVip&&!vipOpen){
-   alert("এই রুমের VIP সিট আগে আনলক করতে হবে।");
-   return;
-  }
-  await claimSeat(seatNumber);
- };
-
- return seat;
-}
-
-function renderSeats(){
- if(!roomState)return;
-
- const seats=roomState.seats||[];
- const vipOpen=roomState.vipUnlocked===true||roomState.vipFree===true;
- const freeGrid=$("freeSeatGrid");
- const vipGrid=$("vipSeatGrid");
-
- freeGrid.innerHTML="";
- vipGrid.innerHTML="";
-
- for(let i=1;i<=FREE_SEATS;i++){
-  const data=seats.find(s=>Number(s.seatNumber)===i);
-  freeGrid.appendChild(makeSeat(i,data,false,true));
- }
-
- for(let i=FREE_SEATS+1;i<=TOTAL_SEATS;i++){
-  const data=seats.find(s=>Number(s.seatNumber)===i);
-  vipGrid.appendChild(makeSeat(i,data,true,vipOpen));
- }
-
- $("seatCount").textContent=seats.length+"/৩০ সিট";
-}
-
-async function connectVoice(){
- if(!currentUser)return alert("আগে Google দিয়ে লগইন করুন।");
- if(room?.state==="connected"||connecting)return;
-
- connecting=true;
- $("voiceBtn").disabled=true;
- $("voiceBtn").textContent="সংযোগ হচ্ছে...";
- $("connectionStatus").textContent="🟡 LiveKit সার্ভারে সংযোগ হচ্ছে...";
-
- let newRoom=null;
-
- try{
-  const data=await api("/get-token","POST",{roomName:ROOM_NAME});
-  if(!data.token||!data.url)throw new Error("LiveKit token পাওয়া যায়নি");
-
-  newRoom=new Room({adaptiveStream:true,dynacast:true});
-
-  newRoom.on(RoomEvent.ParticipantConnected,refreshState);
-  newRoom.on(RoomEvent.ParticipantDisconnected,refreshState);
-  newRoom.on(RoomEvent.ActiveSpeakersChanged,renderSeats);
-  newRoom.on(RoomEvent.TrackSubscribed,track=>{
-   if(track.kind===Track.Kind.Audio){
-    const element=track.attach();
-    element.autoplay=true;
-    element.style.display="none";
-    document.body.appendChild(element);
-   }
-  });
-  newRoom.on(RoomEvent.TrackUnsubscribed,track=>{
-   track.detach().forEach(element=>element.remove());
-  });
-  newRoom.on(RoomEvent.DataReceived,payload=>receiveRoomData(payload));
-
-  newRoom.on(RoomEvent.Disconnected,()=>{
-   room=null;
-   micOn=false;
-   $("micBtn").textContent="🎤 মাইক চালু";
-   $("voiceBtn").textContent="🔊 রুমে যোগ দিন";
-   $("connectionStatus").textContent="🔴 LiveKit সংযোগ বিচ্ছিন্ন হয়েছে।";
-   renderSeats();
-  });
-
-  await newRoom.connect(data.url,data.token);
-  room=newRoom;
-
-  $("voiceBtn").textContent="🟢 রুমে যুক্ত";
-  $("connectionStatus").textContent="🟢 Listener হিসেবে রুমে যুক্ত হয়েছেন। সিট নিলে মাইক চালু করতে পারবেন।";
-
-  await loadRoomState();
-
- }catch(e){
-  if(newRoom)try{await newRoom.disconnect()}catch{}
-  room=null;
-  $("connectionStatus").textContent="সংযোগ হয়নি: "+friendlyError(e);
-  alert("রুমে যুক্ত হওয়া যায়নি:\n"+friendlyError(e));
- }finally{
-  connecting=false;
-  $("voiceBtn").disabled=false;
- }
-}
-
-async function refreshState(){
- try{await loadRoomState()}catch(e){console.error(e)}
-}
-
-async function claimSeat(seatNumber){
- if(!room||room.state!=="connected"){
-  alert("প্রথমে রুমে যোগ দিন।");
-  return;
- }
-
- try{
-  const result=await api("/claim-seat","POST",{
-   roomName:ROOM_NAME,
-   seatNumber
-  });
-
-  await loadRoomState();
-  alert("আপনি "+seatNumber+" নম্বর সিটে বসেছেন। এখন চাইলে মাইক চালু করতে পারবেন।");
- }catch(e){
-  alert(friendlyError(e));
-  await refreshState();
- }
-}
-
-async function leaveSeat(){
- if(!room||room.state!=="connected"){
-  alert("সিট ছাড়তে আগে রুমে যুক্ত থাকুন।");
-  return;
- }
-
- if(!confirm("আপনি কি নিজের সিট ছেড়ে দিতে চান?"))return;
-
- try{
-  if(micOn){
-   await room.localParticipant.setMicrophoneEnabled(false);
-   micOn=false;
-  }
-
-  await api("/leave-seat","POST",{roomName:ROOM_NAME});
-
-  $("micBtn").textContent="🎤 মাইক চালু";
-  $("micBtn").classList.remove("active");
-
-  await loadRoomState();
-  alert("আপনি সিট ছেড়ে দিয়েছেন।");
- }catch(e){
-  alert(friendlyError(e));
-  await refreshState();
- }
-}
-
-async function toggleMic(){
- if(!room||room.state!=="connected"){
-  alert("আগে রুমে যোগ দিন।");
-  return;
- }
-
- const mySeat=(roomState?.seats||[]).find(s=>s.uid===currentUser.uid);
-
- if(!mySeat){
-  alert("মাইক চালু করতে আগে একটি Free অথবা আনলক করা VIP সিট নিন।");
-  return;
- }
-
- $("micBtn").disabled=true;
-
- try{
-  await room.localParticipant.setMicrophoneEnabled(!micOn);
-  micOn=!micOn;
-
-  $("micBtn").textContent=micOn?"🔇 মাইক বন্ধ":"🎤 মাইক চালু";
-  $("micBtn").classList.toggle("active",micOn);
- }catch(e){
-  alert(friendlyError(e));
- }finally{
-  $("micBtn").disabled=false;
- }
-}
-
-async function upgradeSeats(){
- if(!roomState)return;
-
- if(roomState.vipUnlocked||roomState.vipFree){
-  alert("এই রুমের VIP সিট আগে থেকেই আনলক আছে।");
-  return;
- }
-
- if(!confirm("এই রুমের ১৫টি VIP সিট আনলক করতে ২০০০ ভার্চুয়াল ডায়মন্ড ব্যবহার করবেন?"))return;
-
- $("upgradeBtn").disabled=true;
-
- try{
-  const result=await api("/upgrade-seats","POST",{roomName:ROOM_NAME});
-  alert(result.vipFree?"এই রুমের VIP সিট ফ্রি।":"VIP সিট আনলক হয়েছে!");
-  await loadRoomState();
- }catch(e){
-  alert(friendlyError(e));
- }finally{
-  $("upgradeBtn").disabled=!!(roomState?.vipUnlocked||roomState?.vipFree);
- }
-}
-
-async function leaveRoom(){
- if(!room)return;
-
- if(!confirm("আপনি কি রুম থেকে বের হতে চান?"))return;
-
- try{
-  if(micOn){
-   await room.localParticipant.setMicrophoneEnabled(false);
-   micOn=false;
-  }
-
-  await api("/leave-seat","POST",{roomName:ROOM_NAME});
-  await room.disconnect();
-  room=null;
-
-  $("micBtn").textContent="🎤 মাইক চালু";
-  $("micBtn").classList.remove("active");
-  $("voiceBtn").textContent="🔊 রুমে যোগ দিন";
-  $("connectionStatus").textContent="🔴 আপনি রুম থেকে বের হয়েছেন।";
-
-  await loadRoomState();
- }catch(e){
-  alert(friendlyError(e));
- }
-}
-
-function saveImage(file,key){
- if(!file)return;
- if(!file.type.startsWith("image/"))return alert("শুধু ছবি নির্বাচন করুন।");
- if(file.size>1500000)return alert("ছবির সাইজ ১.৫ MB-এর মধ্যে রাখুন।");
-
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   localStorage.setItem(key,reader.result);
-   if(key===localKey("dp")){
-    updateProfileImage();
-    renderSeats();
-   }else{
-    $("mainApp").style.setProperty("--wallpaper",`url("${reader.result}")`);
-   }
-   alert("ছবি এই ডিভাইসে সংরক্ষণ হয়েছে।");
-  }catch(e){
-   alert("ছবি সংরক্ষণ করা যায়নি। ছোট ছবি ব্যবহার করুন।");
-  }
- };
- reader.readAsDataURL(file);
-}
-
-function restoreBackground(){
- const custom=localStorage.getItem(localKey("background"));
- const style=localStorage.getItem(localKey("backgroundStyle"));
-
- if(custom){
-  $("mainApp").style.setProperty("--wallpaper",`url("${custom}")`);
- }else if(style&&WALLS[style]){
-  $("mainApp").style.setProperty("--wallpaper",WALLS[style]);
- }
-}
-
-async function logout(){
- try{
-  if(room){
-   try{
-    await api("/leave-seat","POST",{roomName:ROOM_NAME});
-   }catch(e){console.warn(e)}
-   await room.disconnect();
-   room=null;
-  }
-  await signOut(auth);
- }catch(e){
-  alert(friendlyError(e));
- }
-}
-
-$("googleLogin").onclick=async()=>{
- try{
-  $("googleLogin").disabled=true;
-  $("status").textContent="Google Login হচ্ছে...";
-  await signInWithPopup(auth,provider);
- }catch(e){
-  if(e.code==="auth/popup-blocked"){
-   try{
-    await signInWithRedirect(auth,provider);
-    return;
-   }catch(re){
-    $("status").textContent=friendlyError(re);
-   }
-  }else{
-   $("status").textContent=friendlyError(e);
-  }
-  $("googleLogin").disabled=false;
- }
-};
-
-try{
- await setPersistence(auth,browserLocalPersistence);
- await getRedirectResult(auth);
-}catch(e){
- $("status").textContent=friendlyError(e);
-}
+});
+getRedirectResult(auth).catch(error=>setStatus("loginStatus","Login: "+error.message));
 
 onAuthStateChanged(auth,async user=>{
- if(user){
   currentUser=user;
-  $("loginScreen").classList.add("hidden");
-  $("mainApp").classList.remove("hidden");
-
-  updateProfileImage();
-  restoreBackground();
-  renderEmojiButtons();
-
-  try{
-   await loadRoomState();
-  }catch(e){
-   $("connectionStatus").textContent="রুমের তথ্য লোড হয়নি: "+friendlyError(e);
+  $("loginScreen").classList.toggle("hidden",!!user);
+  $("appScreen").classList.toggle("hidden",!user);
+  $("userLabel").textContent=user?(user.displayName||user.email||"Member"):"লগইন করা হয়নি";
+  if(user){
+    try{await user.getIdToken(true);setStatus("loginStatus","");}
+    catch(e){setStatus("loginStatus",e.message);}
+  }else{
+    await disconnectRoom(false);
   }
- }else{
-  currentUser=null;
-  roomState=null;
-  $("mainApp").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-  $("googleLogin").disabled=false;
- }
 });
 
-$("voiceBtn").onclick=connectVoice;
-$("micBtn").onclick=toggleMic;
-$("upgradeBtn").onclick=upgradeSeats;
-$("leaveBtn").onclick=leaveRoom;
+async function joinRoom(){
+  const name=$("roomName").value.trim();
+  if(!/^[a-zA-Z0-9_-]{3,80}$/.test(name)){setStatus("roomStatus","Room Name ৩–৮০ অক্ষরের ইংরেজি অক্ষর, সংখ্যা, _ বা - দিয়ে লিখুন।");return;}
+  setStatus("roomStatus","রুমে সংযোগ হচ্ছে...");
+  try{
+    await disconnectRoom(false);
+    currentRoomName=name;
+    const tokenData=await api("/get-token","POST",{roomName:name});
+    liveRoom=new Room({adaptiveStream:true,dynacast:true});
+    liveRoom.on(RoomEvent.TrackSubscribed,(track,publication,participant)=>{
+      if(track.kind===Track.Kind.Audio){const element=track.attach();element.autoplay=true;document.body.appendChild(element);}
+    });
+    liveRoom.on(RoomEvent.TrackUnsubscribed,(track)=>track.detach().forEach(el=>el.remove()));
+    liveRoom.on(RoomEvent.Disconnected,()=>{micEnabled=false;updateMicButton();});
+    await liveRoom.connect(tokenData.url,tokenData.token);
+    await liveRoom.startAudio().catch(()=>{});
+    $("roomPanel").classList.remove("hidden");
+    $("roomTitle").textContent="💜 "+name;
+    setStatus("roomStatus","রুমে যুক্ত হয়েছেন। আপনি Listener হিসেবে আছেন।");
+    await loadRoomState();
+    refreshTimer=setInterval(()=>loadRoomState().catch(()=>{}),5000);
+  }catch(error){setStatus("roomStatus",error.message);}
+}
+$("joinRoom").addEventListener("click",joinRoom);
 
-$("handBtn").onclick=()=>{
- handRaised=!handRaised;
- $("handBtn").textContent=handRaised?"✋ হাত নামান":"✋ হাত তুলুন";
- $("handBtn").classList.toggle("active",handRaised);
-};
-
-$("giftBtn").onclick=()=>alert("Gift ফিচারটি পরবর্তী আপডেটে তৈরি হবে।");
-$("chatBtn").onclick=()=>showScreen("chat");
-
-$("homeNav").onclick=()=>showScreen("home");
-$("roomsNav").onclick=()=>showScreen("rooms");
-$("chatNav").onclick=()=>showScreen("chat");
-$("walletNav").onclick=()=>showScreen("wallet");
-$("profileNav").onclick=()=>showScreen("profile");
-$("goRoomBtn").onclick=()=>showScreen("rooms");
-$("logoutBtn").onclick=logout;
-
-$("dpUpload").onchange=e=>{
- saveImage(e.target.files[0],localKey("dp"));
- e.target.value="";
-};
-
-$("bgUpload").onchange=e=>{
- saveImage(e.target.files[0],localKey("background"));
- e.target.value="";
-};
-
-document.querySelectorAll("[data-wall]").forEach(button=>{
- button.onclick=()=>{
-  const name=button.dataset.wall;
-  localStorage.setItem(localKey("backgroundStyle"),name);
-  localStorage.removeItem(localKey("background"));
-  $("mainApp").style.setProperty("--wallpaper",WALLS[name]);
- };
+$("createRoom").addEventListener("click",async()=>{
+  const name=$("roomName").value.trim();
+  if(!/^[a-zA-Z0-9_-]{3,80}$/.test(name)){setStatus("roomStatus","সঠিক Room Name লিখুন।");return;}
+  setStatus("roomStatus","নতুন রুম তৈরি হচ্ছে...");
+  try{
+    await api("/create-room","POST",{roomName:name});
+    setStatus("roomStatus","রুম তৈরি হয়েছে। এখন Join হচ্ছে...");
+    await joinRoom();
+  }catch(error){setStatus("roomStatus",error.message);}
 });
 
-$("resetBg").onclick=()=>{
- localStorage.removeItem(localKey("background"));
- localStorage.removeItem(localKey("backgroundStyle"));
- $("mainApp").style.removeProperty("--wallpaper");
-};
+async function loadRoomState(){
+  if(!currentRoomName)return;
+  roomState=await api("/room-state?roomName="+encodeURIComponent(currentRoomName));
+  mySeat=roomState.mySeat?Number(roomState.mySeat.seatNumber):null;
+  $("roomRole").textContent=roomState.vipFree?"এই রুমে সব VIP সিট ফ্রি":(roomState.vipUnlocked?"VIP Unlock করা":"VIP Locked");
+  $("diamondInfo").textContent="আপনার ভার্চুয়াল ডায়মন্ড: "+Number(roomState.diamonds||0);
+  $("unlockVip").disabled=roomState.vipUnlocked;
+  $("unlockVip").textContent=roomState.vipUnlocked?"👑 VIP Unlocked":"👑 VIP Unlock (২০০০ ডায়মন্ড)";
+  $("micInfo").textContent=mySeat?"আপনি সিট "+mySeat+"-এ আছেন। মাইক্রোফোন চালু করতে পারবেন।":"Listener হিসেবে শুনছেন। কথা বলতে একটি খালি সিট নিন।";
+  $("leaveSeat").disabled=!mySeat;
+  $("micButton").disabled=!mySeat;
+  renderSeats();
+}
+function renderSeats(){
+  const grid=$("seatGrid");grid.innerHTML="";
+  const seats=new Map((roomState?.seats||[]).map(s=>[Number(s.seatNumber),s]));
+  for(let n=1;n<=30;n++){
+    const vip=n>15;
+    const occupied=seats.get(n);
+    const locked=vip&&!roomState.vipUnlocked;
+    const btn=document.createElement("button");
+    btn.className="seat"+(vip?" vip":"")+(occupied?" taken":"")+(locked?" locked":"");
+    btn.disabled=!!occupied||locked;
+    const symbol=occupied?"👤":locked?"🔒":vip?"👑":"🎙️";
+    const who=occupied?(occupied.displayName||"Member"):(locked?"Locked":"খালি");
+    btn.innerHTML='<span class="num">Seat '+n+'</span><span class="symbol">'+symbol+'</span><span class="who">'+safeText(who)+'</span>';
+    if(occupied&&occupied.uid===currentUser.uid){btn.classList.add("taken");btn.disabled=true;}
+    btn.addEventListener("click",()=>claimSeat(n));
+    grid.appendChild(btn);
+  }
+}
+$("freeTab").addEventListener("click",()=>{currentTab="free";$("seatGrid").scrollIntoView({behavior:"smooth",block:"center"});});
+$("vipTab").addEventListener("click",()=>{currentTab="vip";$("seatGrid").scrollIntoView({behavior:"smooth",block:"center"});});
 
-window.addEventListener("beforeunload",()=>{
- if(room)room.disconnect();
+async function claimSeat(number){
+  setStatus("seatStatus","সিট নেওয়া হচ্ছে...");
+  try{
+    const result=await api("/claim-seat","POST",{roomName:currentRoomName,seatNumber:number});
+    mySeat=number;
+    await loadRoomState();
+    setStatus("seatStatus","আপনি Seat "+number+" নিয়েছেন। এখন মাইক্রোফোন চালু করতে পারবেন।");
+  }catch(error){setStatus("seatStatus",error.message);}
+}
+$("leaveSeat").addEventListener("click",leaveSeat);
+async function leaveSeat(){
+  if(!mySeat)return;
+  setStatus("seatStatus","সিট ছাড়ছেন...");
+  try{
+    if(liveRoom&&micEnabled){await liveRoom.localParticipant.setMicrophoneEnabled(false);micEnabled=false;}
+    await api("/leave-seat","POST",{roomName:currentRoomName});
+    mySeat=null;updateMicButton();await loadRoomState();
+    setStatus("seatStatus","সিট ছেড়ে দিয়েছেন। এখন Listener হিসেবে আছেন।");
+  }catch(error){setStatus("seatStatus",error.message);}
+}
+function updateMicButton(){$("micButton").textContent=micEnabled?"🎙️ মাইক্রোফোন বন্ধ":"🎙️ মাইক্রোফোন চালু";}
+$("micButton").addEventListener("click",async()=>{
+  if(!mySeat||!liveRoom)return;
+  try{
+    await liveRoom.localParticipant.setMicrophoneEnabled(!micEnabled);
+    micEnabled=!micEnabled;updateMicButton();
+    setStatus("seatStatus",micEnabled?"মাইক্রোফোন চালু হয়েছে।":"মাইক্রোফোন বন্ধ হয়েছে।");
+  }catch(error){setStatus("seatStatus","Microphone: "+error.message);}
+});
+$("unlockVip").addEventListener("click",async()=>{
+  if(!confirm("এই রুমের ১৫টি VIP Seat স্থায়ীভাবে Unlock করতে ২০০০ ভার্চুয়াল ডায়মন্ড ব্যবহার হবে। চালিয়ে যাবেন?"))return;
+  try{
+    const result=await api("/upgrade-seats","POST",{roomName:currentRoomName});
+    await loadRoomState();
+    setStatus("seatStatus",result.vipFree?"এই রুমের VIP সিটগুলো ফ্রি।": "VIP Seat Unlock হয়েছে।");
+  }catch(error){setStatus("seatStatus",error.message);}
+});
+async function disconnectRoom(showMessage=true){
+  if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null;}
+  if(liveRoom){
+    try{await liveRoom.localParticipant.setMicrophoneEnabled(false);}catch{}
+    try{await liveRoom.disconnect();}catch{}
+  }
+  liveRoom=null;currentRoomName="";roomState=null;mySeat=null;micEnabled=false;
+  $("roomPanel").classList.add("hidden");updateMicButton();
+  if(showMessage)setStatus("roomStatus","রুম থেকে বের হয়েছেন।");
+}
+$("disconnect").addEventListener("click",async()=>{
+  if(currentRoomName&&mySeat){
+    try{await api("/leave-seat","POST",{roomName:currentRoomName});}catch{}
+  }
+  await disconnectRoom(true);
 });
 </script>
 </body>
