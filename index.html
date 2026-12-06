@@ -6,146 +6,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#211044">
 <title>Zerin Chat 💜</title>
-
 <style>
-:root{
-  --purple:#9b5cff;
-  --deep:#170b2d;
-  --panel:rgba(30,15,54,.88);
-  --text:#fff;
-  --muted:#c9b8e6;
-  --green:#48df9b;
-  --gold:#ffd66b;
-}
+:root{--purple:#9b5cff;--deep:#170b2d;--panel:rgba(30,15,54,.9);--text:#fff;--muted:#c9b8e6;--green:#48df9b;--gold:#ffd66b}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  color:var(--text);
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:#160b2b;
-  min-height:100vh;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 16px;
-  background:rgba(20,8,39,.94);
-  border-bottom:1px solid #ffffff20;
-  position:sticky;top:0;z-index:10;
-}
-.logo{font-size:21px;font-weight:800;color:#d9b5ff}
-.user-small{font-size:12px;color:var(--muted)}
+body{margin:0;color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;background:#160b2b;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(20,8,39,.94);border-bottom:1px solid #ffffff20;position:sticky;top:0;z-index:10}
+.logo{font-size:21px;font-weight:800;color:#d9b5ff}.user-small{font-size:12px;color:var(--muted)}
 main{max-width:850px;margin:auto;padding:14px}
-.panel{
-  background:var(--panel);
-  border:1px solid #ffffff20;
-  border-radius:18px;
-  padding:16px;margin-bottom:14px;
-  box-shadow:0 10px 30px #0004;
-}
+.panel{background:var(--panel);border:1px solid #ffffff20;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 10px 30px #0004}
 h2,h3{margin:0 0 12px}
-input{
-  width:100%;padding:13px;border-radius:12px;
-  border:1px solid #ffffff30;background:#ffffff12;
-  color:white;outline:none;margin:6px 0;
-}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff12;color:white;outline:none;margin:6px 0}
 input::placeholder{color:#c7b6df}
-.btn{
-  border:0;border-radius:12px;padding:12px 16px;
-  color:white;background:linear-gradient(135deg,#a75cff,#6733c7);
-  font-weight:700;margin:4px 2px;
-}
-.btn.secondary{background:#ffffff18;border:1px solid #ffffff30}
-.btn.green{background:#168b62}
-.btn.red{background:#b83254}
-.btn.gold{background:#9a6a12}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.full{width:100%}
-.muted{color:var(--muted);font-size:13px}
-.status{font-size:13px;color:#b8f6d9;margin:8px 0;min-height:18px}
-.room-card{
-  padding:14px;border:1px solid #ffffff20;
-  border-radius:14px;margin:8px 0;background:#ffffff0c;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
+.btn{border:0;border-radius:12px;padding:12px 16px;color:white;background:linear-gradient(135deg,#a75cff,#6733c7);font-weight:700;margin:4px 2px}
+.btn.secondary{background:#ffffff18;border:1px solid #ffffff30}.btn.green{background:#168b62}.btn.red{background:#b83254}.btn:disabled{opacity:.5;cursor:not-allowed}.full{width:100%}
+.muted{color:var(--muted);font-size:13px}.status{font-size:13px;color:#b8f6d9;margin:8px 0;min-height:18px}
+.room-card{padding:14px;border:1px solid #ffffff20;border-radius:14px;margin:8px 0;background:#ffffff0c;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .room-card strong{display:block;margin-bottom:5px}
-.room-scene{
-  position:relative;overflow:hidden;
-  border-radius:20px;padding:18px 12px 22px;
-  background:
-    radial-gradient(circle at 75% 12%,#fff7c7 0 3%,#f8d8a833 4%,transparent 12%),
-    radial-gradient(ellipse at 50% 100%,#267c86 0,transparent 55%),
-    linear-gradient(180deg,#251044 0%,#48276f 42%,#183c58 100%);
-  border:1px solid #ffffff35;
-}
-.room-scene:before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-   radial-gradient(ellipse at 15% 90%,#b34c9d66,transparent 25%),
-   radial-gradient(ellipse at 85% 80%,#e5a85a55,transparent 25%),
-   linear-gradient(180deg,transparent,#0c182d88);
-}
-.scene-content{position:relative;z-index:1}
-.room-heading{text-align:center;margin:4px 0 18px}
-.room-heading h2{font-size:22px;margin-bottom:5px}
-.seat-grid{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:12px 7px;
-}
-.seat{
-  min-width:0;text-align:center;padding:9px 2px 8px;
-  border:1px solid #ffffff50;border-radius:14px;
-  background:#160c2dbb;min-height:100px;
-  color:white;
-}
-.seat.occupied{border-color:#61e5b1;background:#123b39dd}
-.seat.mine{border:2px solid var(--gold);background:#4a321dcc}
-.avatar{
-  width:43px;height:43px;border-radius:50%;
-  margin:0 auto 6px;background:linear-gradient(135deg,#d49cff,#6338a4);
-  display:flex;align-items:center;justify-content:center;
-  font-size:20px;border:2px solid #ffffffaa;
-}
-.seat-name{
-  font-size:11px;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis;display:block;
-}
+.room-scene{position:relative;overflow:hidden;border-radius:20px;padding:18px 12px 22px;background:radial-gradient(circle at 75% 12%,#fff7c7 0 3%,#f8d8a833 4%,transparent 12%),radial-gradient(ellipse at 50% 100%,#267c86 0,transparent 55%),linear-gradient(180deg,#251044 0%,#48276f 42%,#183c58 100%);border:1px solid #ffffff35}
+.room-scene:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 90%,#b34c9d66,transparent 25%),radial-gradient(ellipse at 85% 80%,#e5a85a55,transparent 25%),linear-gradient(180deg,transparent,#0c182d88)}
+.scene-content{position:relative;z-index:1}.room-heading{text-align:center;margin:4px 0 18px}.room-heading h2{font-size:22px;margin-bottom:5px}
+.seat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 7px}
+.seat{min-width:0;text-align:center;padding:9px 2px 8px;border:1px solid #ffffff50;border-radius:14px;background:#160c2dbb;min-height:100px;color:white}
+.seat.occupied{border-color:#61e5b1;background:#123b39dd}.seat.mine{border:2px solid var(--gold);background:#4a321dcc}
+.avatar{width:43px;height:43px;border-radius:50%;margin:0 auto 6px;background:linear-gradient(135deg,#d49cff,#6338a4);display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #ffffffaa;overflow:hidden}
+.avatar img,.profile-avatar img,.chat-avatar img{width:100%;height:100%;object-fit:cover}
+.seat-name{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .seat-number{font-size:10px;color:#d9c8ee;margin-top:4px}
-.controls{
-  display:flex;justify-content:center;flex-wrap:wrap;
-  gap:7px;margin-top:16px;
-}
-.chat-box{
-  height:210px;overflow:auto;background:#100820aa;
-  border-radius:12px;padding:10px;margin:10px 0;
-}
-.chat-line{font-size:13px;margin:8px 0;overflow-wrap:anywhere}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chat-box{height:210px;overflow:auto;background:#100820aa;border-radius:12px;padding:10px;margin:10px 0}
+.chat-line{font-size:13px;margin:8px 0;overflow-wrap:anywhere;display:flex;align-items:center;gap:7px}
 .chat-line b{color:#d9b5ff}
-.chat-form{display:flex;gap:6px}
-.chat-form input{margin:0;min-width:0}
-nav{
-  display:flex;justify-content:space-around;gap:4px;
-  position:sticky;bottom:0;background:#170b2df2;
-  padding:10px 4px calc(10px + env(safe-area-inset-bottom));
-  border-top:1px solid #ffffff20;z-index:9;
-}
-nav button{
-  color:#d9c7ef;background:none;border:0;
-  font-size:12px;padding:7px 9px;border-radius:10px;
-}
+.chat-avatar{width:29px;height:29px;flex:0 0 29px;border-radius:50%;overflow:hidden;background:#7542b8;display:flex;align-items:center;justify-content:center}
+.chat-form{display:flex;gap:6px}.chat-form input{margin:0;min-width:0}
+.profile-avatar{width:100px;height:100px;border-radius:50%;overflow:hidden;background:#7542b8;border:3px solid #d9b5ff;display:flex;align-items:center;justify-content:center;font-size:35px;margin:8px auto 14px}
+.profile-id{background:#ffffff12;border:1px solid #ffffff20;border-radius:10px;padding:10px;text-align:center;color:#e0c7ff;margin:10px 0}
+.modal{position:fixed;inset:0;background:#080411dd;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{width:100%;max-width:390px;max-height:85vh;overflow:auto;background:#24143c;border:1px solid #ffffff35;border-radius:20px;padding:20px;text-align:center;box-shadow:0 15px 50px #0009}
+#remoteAudio audio{position:absolute;width:1px;height:1px;opacity:.01}
+nav{display:flex;justify-content:space-around;gap:4px;position:sticky;bottom:0;background:#170b2df2;padding:10px 4px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #ffffff20;z-index:9}
+nav button{color:#d9c7ef;background:none;border:0;font-size:12px;padding:7px 9px;border-radius:10px}
 nav button.active{background:#7542b8;color:white}
-@media(max-width:390px){
- .seat-grid{gap:8px 5px}
- .seat{min-height:91px;padding:7px 1px}
- .avatar{width:36px;height:36px}
- .seat-name{font-size:10px}
-}
+@media(max-width:390px){.seat-grid{gap:8px 5px}.seat{min-height:91px;padding:7px 1px}.avatar{width:36px;height:36px}.seat-name{font-size:10px}}
 </style>
 </head>
-
 <body>
+
 <header>
   <div class="logo">💜 Zerin Chat</div>
   <div style="text-align:right">
@@ -155,83 +61,89 @@ nav button.active{background:#7542b8;color:white}
 </header>
 
 <main>
-  <section id="loginPanel" class="panel">
-    <h2>💜 Zerin Chat-এ স্বাগতম</h2>
-    <p class="muted">বন্ধুদের সঙ্গে লাইভ ভয়েস রুমে যুক্ত হও।</p>
-    <button class="btn full" id="googleLogin">Google দিয়ে Login</button>
-    <div class="status" id="loginMessage"></div>
-  </section>
+<section id="loginPanel" class="panel">
+  <h2>💜 Zerin Chat-এ স্বাগতম</h2>
+  <p class="muted">বন্ধুদের সঙ্গে লাইভ ভয়েস রুমে যুক্ত হও।</p>
+  <button class="btn full" id="googleLogin">Google দিয়ে Login</button>
+  <div class="status" id="loginMessage"></div>
+</section>
 
-  <section id="homePanel" class="hidden">
-    <div class="panel">
-      <h2>🏡 Zerin Chat Community</h2>
-      <p class="muted">তোমার পছন্দের ভয়েস রুমে প্রবেশ করো।</p>
-      <button class="btn" id="showCreate">＋ নতুন রুম তৈরি</button>
-      <button class="btn secondary" id="refreshRooms">↻ রুম রিফ্রেশ</button>
-      <div id="createArea" class="hidden">
-        <input id="newRoomName" maxlength="50" placeholder="রুমের নাম লিখুন">
-        <button class="btn full" id="createRoom">রুম তৈরি করুন</button>
+<section id="homePanel" class="hidden">
+  <div class="panel">
+    <h2>🏡 Zerin Chat Community</h2>
+    <p class="muted">তোমার পছন্দের ভয়েস রুমে প্রবেশ করো।</p>
+    <button class="btn" id="showCreate">＋ নতুন রুম তৈরি</button>
+    <button class="btn secondary" id="refreshRooms">↻ রুম রিফ্রেশ</button>
+    <div id="createArea" class="hidden">
+      <input id="newRoomName" maxlength="50" placeholder="রুমের নাম লিখুন">
+      <button class="btn full" id="createRoom">রুম তৈরি করুন</button>
+    </div>
+    <div class="status" id="homeStatus"></div>
+  </div>
+  <div class="panel">
+    <h3>🎙️ Live Voice Rooms</h3>
+    <div id="roomList" class="muted">রুম লোড হচ্ছে...</div>
+  </div>
+</section>
+
+<section id="roomPanel" class="hidden">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+      <div>
+        <h2 id="roomTitle">Voice Room</h2>
+        <div class="muted">২০টি ফ্রি সিট · সবাই শুনতে পারবে</div>
       </div>
-      <div class="status" id="homeStatus"></div>
+      <button class="btn secondary" id="backHome">← ফিরে যান</button>
     </div>
-    <div class="panel">
-      <h3>🎙️ Live Voice Rooms</h3>
-      <div id="roomList" class="muted">রুম লোড হচ্ছে...</div>
-    </div>
-  </section>
+    <div class="status" id="roomStatus">রুমে সংযোগ হচ্ছে...</div>
+  </div>
 
-  <section id="roomPanel" class="hidden">
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-        <div>
-          <h2 id="roomTitle">Voice Room</h2>
-          <div class="muted">২০টি ফ্রি সিট · সবাই শুনতে পারবে</div>
-        </div>
-        <button class="btn secondary" id="backHome">← ফিরে যান</button>
+  <div class="room-scene">
+    <div class="scene-content">
+      <div class="room-heading">
+        <h2>🌙 Zerin Voice Club</h2>
+        <div class="muted">বন্ধুত্বের আড্ডা 💜</div>
       </div>
-      <div class="status" id="roomStatus">রুমে সংযোগ হচ্ছে...</div>
-    </div>
-
-    <div class="room-scene">
-      <div class="scene-content">
-        <div class="room-heading">
-          <h2>🌙 Zerin Voice Club</h2>
-          <div class="muted">বন্ধুত্বের আড্ডা 💜</div>
-        </div>
-        <div class="seat-grid" id="seatGrid"></div>
-        <div class="controls">
-          <button class="btn secondary" id="muteButton">🎙️ মিউট</button>
-          <button class="btn secondary" id="leaveSeatButton">সিট ছাড়ুন</button>
-          <button class="btn secondary" id="handButton">✋ হাত তুলুন</button>
-          <button class="btn red" id="leaveRoomButton">রুম ছাড়ুন</button>
-        </div>
+      <div class="seat-grid" id="seatGrid"></div>
+      <div class="controls">
+        <button class="btn secondary" id="muteButton">🎙️ আনমিউট</button>
+        <button class="btn secondary" id="leaveSeatButton">সিট ছাড়ুন</button>
+        <button class="btn secondary" id="handButton">✋ হাত তুলুন</button>
+        <button class="btn red" id="leaveRoomButton">রুম ছাড়ুন</button>
       </div>
     </div>
+  </div>
 
-    <div class="panel" style="margin-top:14px">
-      <h3>💬 Room Chat</h3>
-      <div id="chatBox" class="chat-box"></div>
-      <div class="chat-form">
-        <input id="chatInput" maxlength="1000" placeholder="মেসেজ লিখুন...">
-        <button class="btn" id="sendChat">পাঠান</button>
-      </div>
-      <div class="status" id="chatStatus"></div>
+  <div class="panel" style="margin-top:14px">
+    <h3>💬 Room Chat</h3>
+    <div id="chatBox" class="chat-box"></div>
+    <div class="chat-form">
+      <input id="chatInput" maxlength="1000" placeholder="মেসেজ লিখুন...">
+      <button class="btn" id="sendChat">পাঠান</button>
     </div>
-  </section>
+    <div class="status" id="chatStatus"></div>
+  </div>
+</section>
 
-  <section id="profilePanel" class="panel hidden">
-    <h2>👤 আমার প্রোফাইল</h2>
-    <div id="profileEmail" class="muted"></div>
-    <input id="displayName" maxlength="40" placeholder="তোমার নাম">
-    <button class="btn full" id="saveProfile">নাম সংরক্ষণ</button>
-    <button class="btn red full" id="logoutButton">Logout</button>
-    <div class="status" id="profileStatus"></div>
-  </section>
+<section id="profilePanel" class="panel hidden">
+  <h2>👤 আমার প্রোফাইল</h2>
+  <div class="profile-avatar" id="myAvatar">👤</div>
+  <div class="profile-id" id="myPublicId">Zerin ID লোড হচ্ছে...</div>
+  <div id="profileEmail" class="muted"></div>
+  <input id="displayName" maxlength="40" placeholder="তোমার নাম">
+  <button class="btn full" id="saveProfile">নাম সংরক্ষণ</button>
 
-  <section id="walletPanel" class="panel hidden">
-    <h2>🎁 Wallet</h2>
-    <p class="muted">এই সংস্করণে Wallet শুধু ডিজাইন। কোনো টাকা জমা বা উত্তোলনের সুবিধা চালু নেই।</p>
-  </section>
+  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" class="hidden">
+  <button class="btn secondary full" id="choosePhoto">📷 গ্যালারি থেকে DP নির্বাচন</button>
+  <div class="muted">JPG, PNG বা WebP · সর্বোচ্চ ৫ MB</div>
+  <div class="status" id="profileStatus"></div>
+  <button class="btn red full" id="logoutButton">Logout</button>
+</section>
+
+<section id="walletPanel" class="panel hidden">
+  <h2>🎁 Wallet</h2>
+  <p class="muted">এই সংস্করণে Wallet শুধু ডিজাইন। কোনো টাকা জমা বা উত্তোলনের সুবিধা চালু নেই।</p>
+</section>
 </main>
 
 <nav id="bottomNav" class="hidden">
@@ -240,6 +152,18 @@ nav button.active{background:#7542b8;color:white}
   <button data-page="wallet">🎁<br>Wallet</button>
   <button data-page="profile">👤<br>Profile</button>
 </nav>
+
+<div id="profileModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="profile-avatar" id="publicAvatar">👤</div>
+    <h2 id="publicName">Zerin User</h2>
+    <div class="profile-id" id="publicId">Zerin ID</div>
+    <p class="muted" id="publicJoined"></p>
+    <button class="btn full" id="closeProfile">বন্ধ করুন</button>
+  </div>
+</div>
+
+<div id="remoteAudio"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/dist/livekit-client.umd.min.js"></script>
 
@@ -262,7 +186,6 @@ const firebaseConfig = {
 };
 
 const BACKEND = "https://zerin-chat-backend-1.onrender.com";
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
@@ -275,8 +198,10 @@ let isSpeaker = false;
 let roomPoll = null;
 let chatPoll = null;
 let handRaised = false;
+let myProfile = null;
 
 const $ = id => document.getElementById(id);
+const safeText = value => String(value ?? "");
 
 function status(id, message) {
   $(id).textContent = message || "";
@@ -284,8 +209,7 @@ function status(id, message) {
 
 function showPage(page) {
   ["home","room","profile","wallet"].forEach(name => {
-    const el = $(name + "Panel");
-    if (el) el.classList.toggle("hidden", name !== page);
+    $(name + "Panel").classList.toggle("hidden", name !== page);
   });
 
   document.querySelectorAll("nav button").forEach(btn => {
@@ -316,8 +240,43 @@ async function api(path, method="GET", body=null) {
   return data;
 }
 
-function safeText(value) {
-  return String(value ?? "");
+// Multipart upload — এখানে Content-Type নিজে সেট করা যাবে না
+async function uploadPhoto(file) {
+  const idToken = await currentUser.getIdToken();
+  const formData = new FormData();
+  formData.append("photo", file);
+
+  const response = await fetch(BACKEND + "/profile-photo", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + idToken
+    },
+    body: formData
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "ছবি আপলোড করা যায়নি");
+  }
+
+  return data;
+}
+
+function setAvatar(element, photoURL) {
+  element.replaceChildren();
+
+  if (photoURL) {
+    const img = document.createElement("img");
+    img.src = photoURL;
+    img.alt = "Profile photo";
+    img.onerror = () => {
+      element.textContent = "👤";
+    };
+    element.append(img);
+  } else {
+    element.textContent = "👤";
+  }
 }
 
 // Google login
@@ -342,6 +301,19 @@ getRedirectResult(auth).catch(error => {
   status("loginMessage", error.message);
 });
 
+// Load current profile
+async function loadMyProfile() {
+  const data = await api("/my-profile");
+  myProfile = data;
+
+  $("displayName").value = data.displayName || "";
+  $("myPublicId").textContent = "Zerin ID: " + (data.publicId || "তৈরি হয়নি");
+  setAvatar($("myAvatar"), data.photoURL);
+
+  $("headerName").textContent = data.displayName || "Zerin User";
+}
+
+// Auth state
 onAuthStateChanged(auth, async user => {
   currentUser = user;
 
@@ -352,23 +324,25 @@ onAuthStateChanged(auth, async user => {
   if (!user) {
     $("headerName").textContent = "অতিথি";
     $("loginStatus").textContent = "লগইন করা হয়নি";
+    myProfile = null;
     return;
   }
 
-  $("headerName").textContent = user.displayName || "Zerin User";
   $("loginStatus").textContent = "অনলাইন";
   $("profileEmail").textContent = user.email || "";
-  $("displayName").value = user.displayName || "";
 
-  await loadRooms();
+  try {
+    await loadMyProfile();
+    await loadRooms();
+  } catch (error) {
+    status("homeStatus", error.message);
+  }
 });
 
 // Rooms
 async function loadRooms() {
   try {
-    status("homeStatus", "রুম লোড হচ্ছে...");
     const data = await api("/rooms");
-
     const list = $("roomList");
     list.replaceChildren();
 
@@ -406,7 +380,6 @@ async function loadRooms() {
 }
 
 $("refreshRooms").addEventListener("click", loadRooms);
-
 $("showCreate").addEventListener("click", () => {
   $("createArea").classList.toggle("hidden");
 });
@@ -431,7 +404,7 @@ $("createRoom").addEventListener("click", async () => {
   }
 });
 
-// LiveKit connection
+// LiveKit
 async function disconnectLiveKit() {
   if (liveRoom) {
     try {
@@ -442,9 +415,10 @@ async function disconnectLiveKit() {
     liveRoom = null;
   }
 
+  $("remoteAudio").replaceChildren();
   isSpeaker = false;
   isMuted = true;
-  $("muteButton").textContent = "🎙️ মিউট";
+  $("muteButton").textContent = "🎙️ আনমিউট";
 }
 
 async function connectLiveKit(roomName) {
@@ -453,11 +427,30 @@ async function connectLiveKit(roomName) {
   const data = await api("/get-token", "POST", { roomName });
 
   if (!window.LivekitClient) {
-    throw new Error("Voice system load হয়নি। পেজ রিফ্রেশ করুন।");
+    throw new Error("Voice system লোড হয়নি। পেজ রিফ্রেশ করুন।");
   }
 
   const { Room, RoomEvent } = window.LivekitClient;
   liveRoom = new Room();
+
+  liveRoom.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
+    try {
+      const element = track.attach();
+      element.autoplay = true;
+      element.playsInline = true;
+      $("remoteAudio").append(element);
+
+      element.play().catch(() => {
+        status("roomStatus", "অন্যদের অডিও শুনতে পেজে একবার ট্যাপ করুন।");
+      });
+    } catch (error) {
+      console.error("Audio attach error:", error);
+    }
+  });
+
+  liveRoom.on(RoomEvent.TrackUnsubscribed, track => {
+    track.detach().forEach(element => element.remove());
+  });
 
   liveRoom.on(RoomEvent.Disconnected, () => {
     status("roomStatus", "ভয়েস সংযোগ বিচ্ছিন্ন হয়েছে");
@@ -475,17 +468,16 @@ async function connectLiveKit(roomName) {
     status("roomStatus", "আপনি শ্রোতা হিসেবে যুক্ত হয়েছেন।");
   }
 
+  $("muteButton").disabled = !isSpeaker;
   $("muteButton").textContent = isSpeaker
     ? "🎙️ আনমিউট"
     : "🎧 শ্রোতা";
-  $("muteButton").disabled = !isSpeaker;
 }
 
 async function joinRoom(roomName) {
   try {
     status("homeStatus", "রুমে প্রবেশ করা হচ্ছে...");
     currentRoomName = roomName;
-
     showPage("room");
     $("roomTitle").textContent = "🎙️ " + roomName;
 
@@ -495,7 +487,6 @@ async function joinRoom(roomName) {
 
     clearInterval(roomPoll);
     clearInterval(chatPoll);
-
     roomPoll = setInterval(loadRoomState, 4000);
     chatPoll = setInterval(loadChat, 3000);
   } catch (error) {
@@ -503,7 +494,7 @@ async function joinRoom(roomName) {
   }
 }
 
-// Seat display
+// Room seats
 async function loadRoomState() {
   if (!currentRoomName) return;
 
@@ -511,11 +502,15 @@ async function loadRoomState() {
     const data = await api(
       "/room-state/" + encodeURIComponent(currentRoomName)
     );
-
     renderSeats(data.seats || []);
   } catch (error) {
     status("roomStatus", error.message);
   }
+}
+
+function openSeatProfile(uid) {
+  if (!uid) return;
+  openPublicProfile(uid);
 }
 
 function renderSeats(seats) {
@@ -537,7 +532,12 @@ function renderSeats(seats) {
 
     const avatar = document.createElement("div");
     avatar.className = "avatar";
-    avatar.textContent = seatData ? "👤" : "＋";
+
+    if (seatData && seatData.photoURL) {
+      setAvatar(avatar, seatData.photoURL);
+    } else {
+      avatar.textContent = seatData ? "👤" : "＋";
+    }
 
     const name = document.createElement("span");
     name.className = "seat-name";
@@ -553,17 +553,28 @@ function renderSeats(seats) {
 
     if (!seatData) {
       button.addEventListener("click", () => claimSeat(number));
-    } else if (mine) {
-      button.addEventListener("click", leaveSeat);
     } else {
-      button.disabled = true;
+      // Occupied seat: double tap opens profile.
+      // Single tap never releases the seat.
+      let lastTap = 0;
+
+      button.addEventListener("click", () => {
+        const now = Date.now();
+
+        if (now - lastTap < 350) {
+          lastTap = 0;
+          openSeatProfile(seatData.uid);
+        } else {
+          lastTap = now;
+        }
+      });
     }
 
     grid.append(button);
   }
 }
 
-// Claim seat and refresh token permissions
+// Claim seat
 async function claimSeat(number) {
   try {
     status("roomStatus", "সিট নেওয়া হচ্ছে...");
@@ -609,9 +620,9 @@ $("muteButton").addEventListener("click", async () => {
   }
 
   try {
-    isMuted = !isMuted;
-
-    await liveRoom.localParticipant.setMicrophoneEnabled(!isMuted);
+    const nextMuted = !isMuted;
+    await liveRoom.localParticipant.setMicrophoneEnabled(!nextMuted);
+    isMuted = nextMuted;
 
     $("muteButton").textContent = isMuted
       ? "🎙️ আনমিউট"
@@ -627,10 +638,9 @@ $("muteButton").addEventListener("click", async () => {
   }
 });
 
-// Raise hand
-$("handButton").addEventListener("click", async () => {
+// Hand button — local display only
+$("handButton").addEventListener("click", () => {
   handRaised = !handRaised;
-
   $("handButton").textContent = handRaised
     ? "✋ হাত নামান"
     : "✋ হাত তুলুন";
@@ -657,10 +667,8 @@ async function leaveRoom() {
   }
 
   await disconnectLiveKit();
-
   currentRoomName = "";
   handRaised = false;
-
   showPage("home");
   await loadRooms();
 }
@@ -679,9 +687,8 @@ async function loadChat() {
     );
 
     const box = $("chatBox");
-    const oldScroll = box.scrollTop;
     const nearBottom =
-      box.scrollHeight - box.clientHeight - oldScroll < 50;
+      box.scrollHeight - box.clientHeight - box.scrollTop < 50;
 
     box.replaceChildren();
 
@@ -689,13 +696,29 @@ async function loadChat() {
       const line = document.createElement("div");
       line.className = "chat-line";
 
+      const avatar = document.createElement("div");
+      avatar.className = "chat-avatar";
+
+      if (message.photoURL) {
+        setAvatar(avatar, message.photoURL);
+      } else {
+        avatar.textContent = "👤";
+      }
+
+      const textWrap = document.createElement("div");
       const name = document.createElement("b");
       name.textContent = safeText(message.displayName || "সদস্য") + ": ";
 
       const content = document.createElement("span");
       content.textContent = safeText(message.message);
 
-      line.append(name, content);
+      textWrap.append(name, content);
+      line.append(avatar, textWrap);
+
+      if (message.uid) {
+        line.addEventListener("click", () => openPublicProfile(message.uid));
+      }
+
       box.append(line);
     });
 
@@ -730,17 +753,109 @@ $("chatInput").addEventListener("keydown", event => {
   if (event.key === "Enter") sendChat();
 });
 
-// Profile
+// Update profile name
 $("saveProfile").addEventListener("click", async () => {
   try {
     const displayName = $("displayName").value.trim();
 
-    await api("/update-profile", "POST", { displayName });
+    const data = await api("/update-profile", "POST", {
+      displayName
+    });
 
     $("headerName").textContent = displayName;
+    $("myPublicId").textContent = "Zerin ID: " + data.publicId;
+
+    if (myProfile) myProfile.displayName = displayName;
+
     status("profileStatus", "নাম সংরক্ষণ হয়েছে");
   } catch (error) {
     status("profileStatus", error.message);
+  }
+});
+
+// Select photo from phone gallery
+$("choosePhoto").addEventListener("click", () => {
+  $("photoInput").click();
+});
+
+$("photoInput").addEventListener("change", async event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const allowed = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowed.includes(file.type)) {
+    status("profileStatus", "JPG, PNG অথবা WebP ছবি নির্বাচন করুন।");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    status("profileStatus", "ছবির সাইজ ৫ MB-এর বেশি হতে পারবে না।");
+    event.target.value = "";
+    return;
+  }
+
+  try {
+    $("choosePhoto").disabled = true;
+    status("profileStatus", "ছবি আপলোড হচ্ছে...");
+
+    const data = await uploadPhoto(file);
+
+    myProfile = {
+      ...(myProfile || {}),
+      photoURL: data.photoURL,
+      publicId: data.publicId
+    };
+
+    setAvatar($("myAvatar"), data.photoURL);
+    $("myPublicId").textContent = "Zerin ID: " + data.publicId;
+
+    status("profileStatus", "প্রোফাইল ছবি সফলভাবে আপলোড হয়েছে।");
+
+    // Refresh seats and chat to show the new picture
+    if (currentRoomName) {
+      await loadRoomState();
+      await loadChat();
+    }
+  } catch (error) {
+    status("profileStatus", error.message);
+  } finally {
+    $("choosePhoto").disabled = false;
+    event.target.value = "";
+  }
+});
+
+// Public profile
+async function openPublicProfile(uid) {
+  try {
+    const data = await api("/profile/" + encodeURIComponent(uid));
+
+    $("publicName").textContent = data.displayName || "Zerin User";
+    $("publicId").textContent = "Zerin ID: " + (data.publicId || "নেই");
+    setAvatar($("publicAvatar"), data.photoURL);
+
+    if (data.joinedAt) {
+      const date = new Date(data.joinedAt);
+      $("publicJoined").textContent =
+        "যোগদানের তারিখ: " + date.toLocaleDateString("bn-BD");
+    } else {
+      $("publicJoined").textContent = "";
+    }
+
+    $("profileModal").classList.remove("hidden");
+  } catch (error) {
+    status("roomStatus", error.message);
+  }
+}
+
+$("closeProfile").addEventListener("click", () => {
+  $("profileModal").classList.add("hidden");
+});
+
+$("profileModal").addEventListener("click", event => {
+  if (event.target === $("profileModal")) {
+    $("profileModal").classList.add("hidden");
   }
 });
 
@@ -752,8 +867,18 @@ $("logoutButton").addEventListener("click", async () => {
 
 // Navigation
 document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(button.dataset.page);
+  button.addEventListener("click", async () => {
+    const page = button.dataset.page;
+
+    if (page === "profile") {
+      try {
+        await loadMyProfile();
+      } catch (error) {
+        status("profileStatus", error.message);
+      }
+    }
+
+    showPage(page);
   });
 });
 
